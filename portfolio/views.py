@@ -1,0 +1,31 @@
+from django.shortcuts import render
+
+from .data import (
+    CERTIFICATS,
+    COMPETENCES,
+    EXPERIENCES,
+    LANGUES,
+    PARCOURS,
+    PROFIL,
+    filtres_disponibles,
+    projets_publies,
+)
+
+
+def accueil(request):
+    """Page unique du portfolio. Tout le contenu éditable vient de data.py."""
+    projets = projets_publies()
+    return render(
+        request,
+        "portfolio/home.html",
+        {
+            "profil": PROFIL,
+            "competences": COMPETENCES,
+            "experiences": EXPERIENCES,
+            "parcours": PARCOURS,
+            "certificats": CERTIFICATS,
+            "langues": LANGUES,
+            "projets": projets,
+            "filtres": filtres_disponibles(),
+        },
+    )
