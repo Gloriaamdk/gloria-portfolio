@@ -5,11 +5,13 @@ from django.conf import settings
 from django.core.management import call_command
 from django.test import SimpleTestCase
 
+from portfolio.traductions import traduire as traduire_en
 from portfolio.data import (
     COMPETENCES,
     EXPERIENCES,
     LANGUES,
     PARCOURS,
+    PROFIL,
     PROJETS,
     filtres_disponibles,
     projets_publies,
@@ -17,7 +19,7 @@ from portfolio.data import (
 
 
 class DonneesPortfolioTests(SimpleTestCase):
-    def test_six_projets_sont_publies_dans_cet_ordre(self):
+    def test_sept_projets_sont_publies_dans_cet_ordre(self):
         self.assertEqual(
             [projet["titre"] for projet in projets_publies()],
             [
@@ -27,19 +29,20 @@ class DonneesPortfolioTests(SimpleTestCase):
                 "CV — Gestion & IA",
                 "COURRIER",
                 "My_XSS_Project",
+                "Analyse de vente",
             ],
         )
 
-    def test_les_filtres_n_affichent_pas_un_onglet_vide(self):
+    def test_les_filtres_incluent_data_sans_onglet_vide(self):
         self.assertEqual(
             filtres_disponibles(),
-            ["Tout", "Design & CM", "Code", "Sécurité"],
+            ["Tout", "Design & CM", "Code", "Sécurité", "Data"],
         )
-        self.assertNotIn("Data", filtres_disponibles())
 
-    def test_analyse_vente_est_prete_mais_masquee(self):
+    def test_analyse_vente_est_publiee_comme_projet_data(self):
         analyse = next(projet for projet in PROJETS if projet["id"] == "analyse-vente")
-        self.assertFalse(analyse["publie"])
+        self.assertTrue(analyse["publie"])
+        self.assertEqual(projets_publies()[-1]["id"], "analyse-vente")
         self.assertEqual(analyse["categories"], ["Data"])
         self.assertIn(
             "https://github.com/Gloriaamdk/Analyse_vente",
@@ -116,14 +119,13 @@ class PageAccueilTests(SimpleTestCase):
             "votre%20portfolio%20et%20j%27aimerais%20%C3%A9changer%20avec%20vous."
         )
         self.assertContains(self.response, "Écrire sur WhatsApp")
-        self.assertEqual(self.html.count(url), 2)
-        self.assertEqual(
-            self.html.count(f'href="{url}" target="_blank" rel="noopener noreferrer"'),
-            2,
-        )
+        # href + data-href-fr : 2 liens x 2 attributs
+        self.assertEqual(self.html.count('href="' + url + '"'), 2)
+        self.assertEqual(self.html.count('data-href-fr="' + url + '"'), 2)
+        self.assertEqual(self.html.count(f'href="{url}"'), 2)
         self.assertIn(">WhatsApp<", self.html)
 
-    def test_les_six_projets_et_leurs_liens_sont_affiches(self):
+    def test_les_sept_projets_et_leurs_liens_sont_affiches(self):
         for titre in [
             "La Maison Gourmande",
             "Agrinyo",
@@ -131,9 +133,11 @@ class PageAccueilTests(SimpleTestCase):
             "CV — Gestion &amp; IA",
             "COURRIER",
             "My_XSS_Project",
+            "Analyse de vente",
         ]:
             self.assertContains(self.response, titre)
-        self.assertEqual(self.html.count('class="project-card'), 6)
+        self.assertEqual(self.html.count('class="project-card'), 7)
+        self.assertContains(self.response, "https://github.com/Gloriaamdk/Analyse_vente")
         self.assertContains(self.response, "https://www.figma.com/design/F9O21oocmkwPbPS16Y063V/Untitled")
         self.assertContains(self.response, "https://github.com/Agrinyoteam/Agrinyo")
         self.assertContains(
@@ -150,10 +154,12 @@ class PageAccueilTests(SimpleTestCase):
         self.assertContains(self.response, "maison-gourmande-j1.webp")
         self.assertContains(self.response, "maison-gourmande-livraison.webp")
 
-    def test_analyse_vente_et_le_filtre_data_sont_absents_de_la_page(self):
-        self.assertNotContains(self.response, "Analyse_vente")
-        self.assertNotContains(self.response, "Analyse de vente")
-        self.assertNotContains(self.response, 'data-filter="Data"')
+    def test_analyse_vente_et_le_filtre_data_sont_affiches(self):
+        self.assertContains(self.response, "Analyse_vente")
+        self.assertContains(self.response, "Analyse de vente")
+        self.assertContains(self.response, 'data-filter="Data"')
+        self.assertContains(self.response, 'data-categories="Data"')
+        self.assertContains(self.response, "7 projets")
         self.assertContains(self.response, 'data-filter="Tout"')
         self.assertContains(self.response, 'data-filter="Design &amp; CM"')
         self.assertContains(self.response, 'data-filter="Code"')
@@ -245,7 +251,7 @@ class PageAccueilTests(SimpleTestCase):
         self.assertEqual(PARCOURS[1]["detail"], "ESAG-NDE, Lomé")
         self.assertEqual(PARCOURS[1]["precision"], "2021–2024")
         self.assertEqual(LANGUES, [
-            {"label": "Français", "niveau": "courant"},
+            {"label": "Français", "niveau": "(langue maternelle)"},
             {"label": "Anglais", "niveau": "intermédiaire"},
         ])
         courrier = next(projet for projet in PROJETS if projet["id"] == "courrier")
@@ -303,20 +309,25 @@ class PageAccueilTests(SimpleTestCase):
             "Collège Notre Dame des Apôtres (NDA), Lomé",
             "2020–2021",
             "Français",
-            "courant",
+            "(langue maternelle)",
             "Anglais",
             "intermédiaire",
             "Langues",
         ]:
             self.assertTexte(texte)
-        self.assertEqual(self.html.count('class="note">bases'), 1)
+        self.assertEqual(self.html.count('data-fr="bases"'), 1)
         self.assertContains(self.response, "En cours")
         self.assertContains(self.response, "https://codeinplace.stanford.edu/cip6/certificate/ncgwmm")
         self.assertContains(self.response, "Certificat TOEIC")
         self.assertContains(self.response, "ETS Global")
         self.assertContains(self.response, "Stage ministère")
         self.assertContains(self.response, "Jupyter Notebook")
-        self.assertNotContains(self.response, "Analyse exploratoire")
+        # « Analyse exploratoire » décrit désormais le projet Analyse_vente,
+        # mais ne doit pas apparaître comme compétence.
+        libelles_competences = [
+            item["label"] for groupe in COMPETENCES for item in groupe["items"]
+        ]
+        self.assertNotIn("Analyse exploratoire", libelles_competences)
         self.assertNotContains(self.response, "non soutenue")
         self.assertNotContains(self.response, "diplôme obtenu")
         self.assertNotContains(self.response, "CapCut")
@@ -337,3 +348,113 @@ class PageAccueilTests(SimpleTestCase):
             "whitenoise.middleware.WhiteNoiseMiddleware",
             settings.MIDDLEWARE,
         )
+
+
+class NouveautesPortfolioTests(SimpleTestCase):
+    """Les 5 retouches : lieu remote, Analyse_vente, langues, LinkedIn, FR/EN."""
+
+    def setUp(self):
+        self.response = self.client.get("/")
+        self.html = html.unescape(self.response.content.decode())
+
+    def test_la_maison_gourmande_est_indiquee_en_remote(self):
+        lmg = next(e for e in EXPERIENCES if "La Maison Gourmande" in e["titre"])
+        self.assertEqual(lmg["lieu"], "Remote (Cotonou, Bénin)")
+        self.assertIn("Remote (Cotonou, Bénin)", self.html)
+        self.assertIn('data-en="Remote (Cotonou, Benin)"', self.html)
+        autres = [e["lieu"] for e in EXPERIENCES if "La Maison Gourmande" not in e["titre"]]
+        self.assertEqual(autres, ["Lomé, Togo"] * 3)
+
+    def test_analyse_vente_est_presentee_comme_projet_data_bi(self):
+        analyse = next(p for p in PROJETS if p["id"] == "analyse-vente")
+        self.assertTrue(analyse["publie"])
+        self.assertEqual(analyse["categories"], ["Data"])
+        self.assertIn("Data & BI", analyse["role"])
+        self.assertIn("Jupyter Notebook", analyse["tags"])
+        self.assertEqual(len(projets_publies()), 7)
+        self.assertNotIn("En cours", analyse["role"] + analyse["resume"] + analyse["description"])
+        self.assertIn('data-en="Sales Analysis"', self.html)
+
+    def test_francais_langue_maternelle(self):
+        self.assertEqual(LANGUES[0], {"label": "Français", "niveau": "(langue maternelle)"})
+        self.assertEqual(LANGUES[1], {"label": "Anglais", "niveau": "intermédiaire"})
+        self.assertIn("langue maternelle", self.html)
+        self.assertNotIn("courant", self.html)
+        self.assertIn('data-en="(native)"', self.html)
+        self.assertIn('data-en="French"', self.html)
+
+    def test_linkedin_dans_contact_et_pied_de_page(self):
+        url = "https://www.linkedin.com/in/gloria-ingrid-teko-288b21350"
+        self.assertEqual(PROFIL["linkedin_url"], url)
+        self.assertEqual(self.html.count(f'href="{url}"'), 2)
+        contact = self.html.split('id="contact"')[1].split("</section>")[0]
+        pied = self.html.split('<footer class="site-footer">')[1]
+        self.assertIn(url, contact)
+        self.assertIn(url, pied)
+        self.assertIn("Voir mon LinkedIn", contact)
+        self.assertIn("wa.me/22897552231", contact)
+        self.assertIn("https://github.com/Gloriaamdk", contact)
+        self.assertIn("mailto:ayeleingrid@gmail.com", contact)
+
+    def test_pas_d_email_de_l_ecole(self):
+        self.assertNotIn("lomebs.com", self.html)
+        self.assertEqual(PROFIL["email"], "ayeleingrid@gmail.com")
+
+    def test_bouton_fr_en_dans_la_barre_de_navigation(self):
+        entete = self.html.split("<header")[1].split("</header>")[0]
+        self.assertIn('class="lang-toggle"', entete)
+        self.assertIn('data-set-lang="fr"', entete)
+        self.assertIn('data-set-lang="en"', entete)
+        self.assertIn('aria-pressed="true"', entete)
+        self.assertIn('<html lang="fr">', self.html)
+
+    def test_les_textes_anglais_sont_dans_la_page(self):
+        for texte in [
+            'data-en="Projects"',
+            'data-en="Skills"',
+            'data-en="Background"',
+            'data-en="View my projects"',
+            'data-en="Contact me"',
+            'data-en="All"',
+            'data-en="Security"',
+            'data-en="View details"',
+            'data-en="Sales Analysis"',
+            'data-en="CV — Management & AI"',
+            'data-en="basics"',
+            'data-en="learning"',
+            'data-en="main tool"',
+            'data-en="Undergraduate Track | Business IT"',
+            'data-en="Scientific Baccalaureate (Series D)"',
+            'data-en="Intern — Ministry of Tourism, Culture and Arts"',
+            'data-en="08/2026 – present"',
+            'data-en="Copy email"',
+            'data-en="Message on WhatsApp"',
+            'data-en="View my LinkedIn"',
+            'data-en="Gloria Teko — Design, Code, Data and Community Management"',
+            'data-en="Close"',
+            'data-en="Previous"',
+            'data-en="Next"',
+            "Hello%20Gloria%2C%20I%20just%20viewed%20your%20portfolio",
+        ]:
+            self.assertIn(texte, self.html)
+        self.assertIn("Jupyter Notebook", self.html)
+        self.assertNotIn("CapCut", self.html)
+        self.assertNotIn("non soutenue", self.html)
+        self.assertNotIn("Bachelor's degree", self.html)
+
+    def test_la_formation_esag_nde_reste_un_parcours(self):
+        self.assertEqual(PARCOURS[1]["titre"], "Parcours de Licence | Technologie Informatique de Gestion")
+        self.assertEqual(traduire_en(PARCOURS[1]["titre"]), "Undergraduate Track | Business IT")
+        self.assertEqual(traduire_en("Baccalauréat scientifique (Série D)"), "Scientific Baccalaureate (Series D)")
+
+    def test_chaque_texte_visible_a_une_traduction_anglaise(self):
+        from portfolio import traductions
+
+        traductions.TEXTES_NON_TRADUITS.clear()
+        self.client.get("/")
+        self.assertEqual(sorted(traductions.TEXTES_NON_TRADUITS), [])
+
+    def test_le_script_gere_la_langue_et_la_memorise(self):
+        js = Path(settings.BASE_DIR, "portfolio/static/portfolio/js/main.js").read_text()
+        for fragment in ["localStorage", "URLSearchParams", '"lang"', "applyLanguage", "data-set-lang"]:
+            self.assertIn(fragment, js)

@@ -1,11 +1,26 @@
 {% load static %}
+{% load bilingue %}
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gloria Teko — Design, Code, Data et Community Management</title>
-  <meta name="description" content="{{ profil.bio }}">
+  <title data-fr="Gloria Teko — Design, Code, Data et Community Management" data-en="Gloria Teko — Design, Code, Data and Community Management">Gloria Teko — Design, Code, Data et Community Management</title>
+  <meta name="description" {% bi_attr "content" profil.bio %}>
+  <script>
+    /* Applique la langue avant l'affichage pour éviter un clignotement.
+       Priorité : ?lang=en|fr, puis le choix mémorisé, sinon français. */
+    (function () {
+      var lang = "fr";
+      try {
+        var q = new URLSearchParams(window.location.search).get("lang");
+        if (q === "en" || q === "fr") lang = q;
+        else if (window.localStorage.getItem("gloria-portfolio-lang") === "en") lang = "en";
+      } catch (e) {}
+      document.documentElement.lang = lang;
+      if (lang === "en") document.documentElement.classList.add("lang-pending");
+    })();
+  </script>
   <meta name="theme-color" content="#FAF9F6">
   <meta property="og:title" content="Gloria Teko — Portfolio">
   <meta property="og:description" content="{{ profil.bio }}">
@@ -18,7 +33,7 @@
   <link rel="stylesheet" href="{% static 'portfolio/css/styles.css' %}">
 </head>
 <body>
-  <a class="skip" href="#contenu">Aller au contenu</a>
+  <a class="skip" href="#contenu">{% bi "Aller au contenu" %}</a>
 
   <header class="site-header">
     <div class="wrap header-inner">
@@ -26,16 +41,23 @@
         <span class="monogram" aria-hidden="true">GT</span>
         <span class="brand-name">{{ profil.nom }}</span>
       </a>
-      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">
-        <span class="when-closed">Menu</span>
-        <span class="when-open">Fermer</span>
-      </button>
-      <nav class="site-nav" id="site-nav" aria-label="Sections">
-        <a href="#projets">Projets</a>
-        <a href="#competences">Compétences</a>
-        <a href="#parcours">Parcours</a>
-        <a href="#contact">Contact</a>
-        <a href="{{ profil.github_url }}" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (nouvel onglet)</span></a>
+      <div class="header-tools">
+        <div class="lang-toggle" role="group" {% bi_attr "aria-label" "Choisir la langue" %}>
+          <button type="button" class="lang-btn" data-set-lang="fr" lang="fr" aria-pressed="true" {% bi_attr "aria-label" "Afficher le site en français" %}>FR</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-set-lang="en" lang="en" aria-pressed="false" {% bi_attr "aria-label" "Afficher le site en anglais" %}>EN</button>
+        </div>
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">
+          <span class="when-closed">{% bi "Menu" %}</span>
+          <span class="when-open">{% bi "Fermer" %}</span>
+        </button>
+      </div>
+      <nav class="site-nav" id="site-nav" {% bi_attr "aria-label" "Sections" %}>
+        <a href="#projets">{% bi "Projets" %}</a>
+        <a href="#competences">{% bi "Compétences" %}</a>
+        <a href="#parcours">{% bi "Parcours" %}</a>
+        <a href="#contact">{% bi "Contact" %}</a>
+        <a href="{{ profil.github_url }}" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> {% bi "(nouvel onglet)" %}</span></a>
       </nav>
     </div>
   </header>
@@ -43,26 +65,26 @@
   <main id="contenu">
     <section class="hero wrap" id="top">
       <div class="hero-copy">
-        <p class="kicker">Portfolio</p>
+        <p class="kicker">{% bi "Portfolio" %}</p>
         <h1>{{ profil.nom }}</h1>
-        <p class="role">{{ profil.role }}</p>
-        <p class="bio">{{ profil.bio }}</p>
+        <p class="role">{% bi profil.role %}</p>
+        <p class="bio">{% bi profil.bio %}</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#projets">Voir mes projets</a>
-          <a class="btn btn-secondary" href="#contact">Me contacter</a>
+          <a class="btn btn-primary" href="#projets">{% bi "Voir mes projets" %}</a>
+          <a class="btn btn-secondary" href="#contact">{% bi "Me contacter" %}</a>
         </div>
         <p class="signature">{{ profil.nom_complet }}</p>
       </div>
       <figure class="hero-visual">
         <img
           src="{% static 'portfolio/images/maison-gourmande-j1.webp' %}"
-          alt="Story La Maison Gourmande : J-1, on vous retrouve demain"
+          {% bi_attr "alt" "Story La Maison Gourmande : J-1, on vous retrouve demain" %}
           width="1080"
           height="1920"
         >
         <figcaption>
           <span class="kicker">La Maison Gourmande</span>
-          Story J-1 — direction visuelle
+          {% bi "Story J-1 — direction visuelle" %}
         </figcaption>
       </figure>
     </section>
@@ -70,14 +92,14 @@
     <section class="section wrap" id="projets">
       <div class="section-head">
         <div>
-          <p class="kicker">Sélection</p>
-          <h2>Projets</h2>
-          <p class="section-lead">Des réalisations en direction visuelle, en développement et en sécurité web. Ouvrez une carte pour le détail et les liens.</p>
+          <p class="kicker">{% bi "Sélection" %}</p>
+          <h2>{% bi "Projets" %}</h2>
+          <p class="section-lead">{% bi "Des réalisations en direction visuelle, en développement, en data et en sécurité web. Ouvrez une carte pour le détail et les liens." %}</p>
         </div>
-        <p id="project-count" class="count" aria-live="polite">{{ projets|length }} projet{{ projets|length|pluralize }}</p>
+        <p id="project-count" class="count" aria-live="polite" data-fr="{{ projets|length }} projet{{ projets|length|pluralize }}" data-en="{{ projets|length }} project{{ projets|length|pluralize }}">{{ projets|length }} projet{{ projets|length|pluralize }}</p>
       </div>
 
-      <div class="filters" role="radiogroup" aria-label="Filtrer les projets">
+      <div class="filters" role="radiogroup" {% bi_attr "aria-label" "Filtrer les projets" %}>
         {% for filtre in filtres %}
           <button
             type="button"
@@ -85,7 +107,7 @@
             class="filter-btn"
             data-filter="{{ filtre }}"
             aria-checked="{% if forloop.first %}true{% else %}false{% endif %}"
-          >{{ filtre }}</button>
+          >{% bi filtre %}</button>
         {% endfor %}
       </div>
 
@@ -100,19 +122,19 @@
                 <span class="index">{{ forloop.counter|stringformat:"02d" }}</span>
                 <span class="pills">
                   {% for categorie in projet.categories %}
-                    <span class="pill">{{ categorie }}</span>
+                    <span class="pill">{% bi categorie %}</span>
                   {% endfor %}
                 </span>
               </span>
-              <span class="card-title">{{ projet.titre }}</span>
-              <span class="card-role">{{ projet.role }}</span>
-              <span class="card-summary">{{ projet.resume }}</span>
+              <span class="card-title">{% bi projet.titre %}</span>
+              <span class="card-role">{% bi projet.role %}</span>
+              <span class="card-summary">{% bi projet.resume %}</span>
               {% if projet.images and projet.mise_en_avant == "large" %}
                 <span class="poster-row">
                   {% for image in projet.images %}
                     <img
                       src="{% static image.src %}"
-                      alt="{{ image.alt }}"
+                      {% bi_attr "alt" image.alt %}
                       width="{{ image.largeur }}"
                       height="{{ image.hauteur }}"
                       loading="lazy"
@@ -122,32 +144,32 @@
               {% endif %}
               <span class="tag-list">
                 {% for tag in projet.tags %}
-                  <span class="tag">{{ tag }}</span>
+                  <span class="tag">{% bi tag %}</span>
                 {% endfor %}
               </span>
-              <span class="more">Voir le détail</span>
+              <span class="more">{% bi "Voir le détail" %}</span>
             </button>
           </article>
         {% endfor %}
       </div>
-      <p id="projects-empty" class="section-lead" hidden>Aucun projet dans cette catégorie.</p>
+      <p id="projects-empty" class="section-lead" hidden>{% bi "Aucun projet dans cette catégorie." %}</p>
     </section>
 
     <section class="section wrap" id="competences">
-      <p class="kicker">Compétences</p>
-      <h2>Ce que je pratique</h2>
+      <p class="kicker">{% bi "Compétences" %}</p>
+      <h2>{% bi "Ce que je pratique" %}</h2>
       <div class="skill-grid">
         {% for groupe in competences %}
           <article class="skill-card">
             <header class="skill-head">
-              <h3>{{ groupe.titre }}</h3>
-              {% if groupe.mention %}<span class="status">{{ groupe.mention }}</span>{% endif %}
+              <h3>{% bi groupe.titre %}</h3>
+              {% if groupe.mention %}<span class="status">{% bi groupe.mention %}</span>{% endif %}
             </header>
             <ul>
               {% for item in groupe.items %}
                 <li>
-                  <span>{{ item.label }}</span>
-                  {% if item.note %}<span class="note">{{ item.note }}</span>{% endif %}
+                  <span>{% bi item.label %}</span>
+                  {% if item.note %}<span class="note">{% bi item.note %}</span>{% endif %}
                 </li>
               {% endfor %}
             </ul>
@@ -157,33 +179,33 @@
     </section>
 
     <section class="section wrap" id="parcours">
-      <p class="kicker">Parcours</p>
-      <h2>Expériences et formation</h2>
+      <p class="kicker">{% bi "Parcours" %}</p>
+      <h2>{% bi "Expériences et formation" %}</h2>
       <div class="parcours-grid">
         <div>
-          <h3 class="block-title">Expériences</h3>
+          <h3 class="block-title">{% bi "Expériences" %}</h3>
           <ol class="timeline">
             {% for etape in experiences %}
               <li>
                 <div>
-                  <h4>{{ etape.titre }}</h4>
-                  <p>{{ etape.lieu }}</p>
-                  <p class="mission">{{ etape.description }}</p>
-                  <p class="when{% if etape.en_cours %} is-current{% endif %}">{{ etape.periode }}</p>
+                  <h4>{% bi etape.titre %}</h4>
+                  <p>{% bi etape.lieu %}</p>
+                  <p class="mission">{% bi etape.description %}</p>
+                  <p class="when{% if etape.en_cours %} is-current{% endif %}">{% bi etape.periode %}</p>
                 </div>
               </li>
             {% endfor %}
           </ol>
         </div>
         <div>
-          <h3 class="block-title">Formation & Certificats</h3>
+          <h3 class="block-title">{% bi "Formation & Certificats" %}</h3>
           <ol class="timeline">
             {% for etape in parcours %}
               <li>
                 <div>
-                  <h4>{{ etape.titre }}</h4>
-                  <p>{{ etape.detail }}</p>
-                  <p class="when{% if etape.en_cours %} is-current{% endif %}">{{ etape.precision }}</p>
+                  <h4>{% bi etape.titre %}</h4>
+                  <p>{% bi etape.detail %}</p>
+                  <p class="when{% if etape.en_cours %} is-current{% endif %}">{% bi etape.precision %}</p>
                 </div>
               </li>
             {% endfor %}
@@ -193,23 +215,23 @@
                   {% if certificat.url %}
                     <h4>
                       <a href="{{ certificat.url }}" target="_blank" rel="noopener noreferrer">
-                        {{ certificat.titre }}<span class="sr-only"> (nouvel onglet)</span>
+                        {% bi certificat.titre %}<span class="sr-only"> {% bi "(nouvel onglet)" %}</span>
                       </a>
                     </h4>
-                    <p><a href="{{ certificat.url }}" target="_blank" rel="noopener noreferrer">{{ certificat.detail }}</a></p>
+                    <p><a href="{{ certificat.url }}" target="_blank" rel="noopener noreferrer">{% bi certificat.detail %}</a></p>
                   {% else %}
-                    <h4>{{ certificat.titre }}</h4>
-                    <p>{{ certificat.detail }}</p>
+                    <h4>{% bi certificat.titre %}</h4>
+                    <p>{% bi certificat.detail %}</p>
                   {% endif %}
                 </div>
               </li>
             {% endfor %}
           </ol>
           <div class="langues">
-            <h3 class="block-title">Langues</h3>
+            <h3 class="block-title">{% bi "Langues" %}</h3>
             <ul>
               {% for langue in langues %}
-                <li>{{ langue.label }} <span class="note">{{ langue.niveau }}</span></li>
+                <li>{% bi langue.label %} <span class="note">{% bi langue.niveau %}</span></li>
               {% endfor %}
             </ul>
           </div>
@@ -219,20 +241,26 @@
 
     <section class="section wrap" id="contact">
       <div class="contact-card">
-        <p class="kicker">Contact</p>
-        <h2>Écrivons-nous</h2>
-        <p class="section-lead">Pour une collaboration, un stage ou simplement échanger sur un projet, écrivez-moi.</p>
+        <p class="kicker">{% bi "Contact" %}</p>
+        <h2>{% bi "Écrivons-nous" %}</h2>
+        <p class="section-lead">{% bi "Pour une collaboration, un stage ou simplement échanger sur un projet, écrivez-moi." %}</p>
         <div class="contact-actions">
           <a class="email-link" id="email-address" href="mailto:{{ profil.email }}" data-email="{{ profil.email }}">{{ profil.email }}</a>
-          <button type="button" class="btn btn-secondary" id="copy-email">Copier l'email</button>
+          <button type="button" class="btn btn-secondary" id="copy-email">{% bi "Copier l'email" %}</button>
           <a class="btn btn-primary" href="{{ profil.github_url }}" target="_blank" rel="noopener noreferrer me">
-            {{ profil.github_label }}<span class="sr-only"> (nouvel onglet)</span>
+            {% bi profil.github_label %}<span class="sr-only"> {% bi "(nouvel onglet)" %}</span>
           </a>
-          <a class="btn btn-secondary" href="{{ profil.whatsapp_url }}" target="_blank" rel="noopener noreferrer">
+          <a class="btn btn-secondary" href="{{ profil.linkedin_url }}" target="_blank" rel="noopener noreferrer me">
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/>
+            </svg>
+            {% bi profil.linkedin_label %}<span class="sr-only"> {% bi "(nouvel onglet)" %}</span>
+          </a>
+          <a class="btn btn-secondary" {% bi_href profil.whatsapp_url whatsapp_en %} target="_blank" rel="noopener noreferrer">
             <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <path fill="currentColor" d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.39-1.41a10 10 0 0 0 4.65 1.18h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm0 17.96h-.01a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.2.84.85-3.11-.2-.32a8.1 8.1 0 0 1-1.24-4.32c0-4.48 3.68-8.12 8.2-8.12 2.19 0 4.25.85 5.8 2.39a8.05 8.05 0 0 1 2.4 5.73c0 4.48-3.68 8.12-8.17 8.12zm4.49-6.08c-.25-.12-1.46-.72-1.68-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.23-.16-.48-.28z"/>
             </svg>
-            {{ profil.whatsapp_label }}<span class="sr-only"> (nouvel onglet)</span>
+            {% bi profil.whatsapp_label %}<span class="sr-only"> {% bi "(nouvel onglet)" %}</span>
           </a>
         </div>
       </div>
@@ -244,12 +272,13 @@
       <div>
         <p class="footer-name">{{ profil.nom }}</p>
         <p>{{ profil.nom_complet }}</p>
-        <p>{{ profil.role }}</p>
+        <p>{% bi profil.role %}</p>
       </div>
       <div class="footer-links">
         <a href="mailto:{{ profil.email }}">{{ profil.email }}</a>
-        <a href="{{ profil.github_url }}" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (nouvel onglet)</span></a>
-        <a href="{{ profil.whatsapp_url }}" target="_blank" rel="noopener noreferrer">WhatsApp<span class="sr-only"> (nouvel onglet)</span></a>
+        <a href="{{ profil.github_url }}" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> {% bi "(nouvel onglet)" %}</span></a>
+        <a href="{{ profil.linkedin_url }}" target="_blank" rel="noopener noreferrer me">LinkedIn<span class="sr-only"> {% bi "(nouvel onglet)" %}</span></a>
+        <a {% bi_href profil.whatsapp_url whatsapp_en %} target="_blank" rel="noopener noreferrer">WhatsApp<span class="sr-only"> {% bi "(nouvel onglet)" %}</span></a>
       </div>
       <p class="footer-note">© 2026 Gloria Teko</p>
     </div>
@@ -260,11 +289,11 @@
       <article class="detail">
         <div class="pills">
           {% for categorie in projet.categories %}
-            <span class="pill">{{ categorie }}</span>
+            <span class="pill">{% bi categorie %}</span>
           {% endfor %}
         </div>
-        <h2>{{ projet.titre }}</h2>
-        <p class="detail-role">{{ projet.role }}</p>
+        <h2>{% bi projet.titre %}</h2>
+        <p class="detail-role">{% bi projet.role %}</p>
         {% if projet.depot %}
           <p class="depot">{{ projet.depot }}</p>
         {% endif %}
@@ -274,22 +303,22 @@
             <div class="gallery-stage" data-stage>
               {% for image in projet.images %}
                 <figure class="gallery-slide" {% if not forloop.first %}hidden{% endif %}>
-                  <button type="button" class="zoom" data-zoom aria-label="Agrandir : {{ image.legende }}">
+                  <button type="button" class="zoom" data-zoom data-prefix-fr="Agrandir : " data-prefix-en="Enlarge: " aria-label="Agrandir : {{ image.legende }}">
                     <img
                       src="{% static image.src %}"
-                      alt="{{ image.alt }}"
+                      {% bi_attr "alt" image.alt %}
                       width="{{ image.largeur }}"
                       height="{{ image.hauteur }}"
                     >
                   </button>
-                  <figcaption>{{ image.legende }}</figcaption>
+                  <figcaption>{% bi image.legende %}</figcaption>
                 </figure>
               {% endfor %}
             </div>
             <div class="gallery-toolbar">
-              <button type="button" class="btn btn-secondary" data-prev>Précédent</button>
+              <button type="button" class="btn btn-secondary" data-prev>{% bi "Précédent" %}</button>
               <p class="gallery-count" data-count aria-live="polite">1 / {{ projet.images|length }}</p>
-              <button type="button" class="btn btn-secondary" data-next>Suivant</button>
+              <button type="button" class="btn btn-secondary" data-next>{% bi "Suivant" %}</button>
             </div>
             <div class="thumbs">
               {% for image in projet.images %}
@@ -297,27 +326,27 @@
                   type="button"
                   class="thumb"
                   data-goto="{{ forloop.counter0 }}"
-                  aria-label="{{ image.legende }}"
+                  {% bi_attr "aria-label" image.legende %}
                   {% if forloop.first %}aria-current="true"{% endif %}
                 >
                   <img src="{% static image.src %}" alt="" width="{{ image.largeur }}" height="{{ image.hauteur }}">
                 </button>
               {% endfor %}
             </div>
-            <p class="zoom-hint">Cliquez sur le visuel pour l'afficher en grand, sans recadrage.</p>
+            <p class="zoom-hint">{% bi "Cliquez sur le visuel pour l'afficher en grand, sans recadrage." %}</p>
           </div>
         {% endif %}
 
-        <p class="detail-text">{{ projet.description }}</p>
+        <p class="detail-text">{% bi projet.description %}</p>
         <ul class="tag-list">
           {% for tag in projet.tags %}
-            <li class="tag">{{ tag }}</li>
+            <li class="tag">{% bi tag %}</li>
           {% endfor %}
         </ul>
         <div class="detail-links">
           {% for lien in projet.liens %}
             <a class="btn {% if forloop.first %}btn-primary{% else %}btn-secondary{% endif %}" href="{{ lien.url }}" target="_blank" rel="noopener noreferrer">
-              {{ lien.label }}<span class="sr-only"> (nouvel onglet)</span>
+              {% bi lien.label %}<span class="sr-only"> {% bi "(nouvel onglet)" %}</span>
             </a>
           {% endfor %}
         </div>
@@ -329,17 +358,17 @@
     <div class="modal-backdrop" data-close></div>
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-top">
-        <button type="button" class="btn btn-secondary" data-close>Fermer</button>
+        <button type="button" class="btn btn-secondary" data-close>{% bi "Fermer" %}</button>
       </div>
       <div id="modal-body"></div>
     </div>
   </div>
 
-  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Aperçu du visuel">
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" {% bi_attr "aria-label" "Aperçu du visuel" %}>
     <div class="lightbox-bar">
-      <button type="button" class="btn btn-ghost" data-lightbox-prev>Précédent</button>
-      <button type="button" class="btn btn-ghost" data-lightbox-close>Fermer</button>
-      <button type="button" class="btn btn-ghost" data-lightbox-next>Suivant</button>
+      <button type="button" class="btn btn-ghost" data-lightbox-prev>{% bi "Précédent" %}</button>
+      <button type="button" class="btn btn-ghost" data-lightbox-close>{% bi "Fermer" %}</button>
+      <button type="button" class="btn btn-ghost" data-lightbox-next>{% bi "Suivant" %}</button>
     </div>
     <p id="lightbox-caption"></p>
     <div class="lightbox-stage" data-lightbox-stage>
@@ -350,7 +379,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <noscript>
-    <p class="noscript">Activez JavaScript pour filtrer les projets, ouvrir les fiches et copier l'adresse e-mail. Les liens du pied de page restent disponibles.</p>
+    <p class="noscript">{% bi "Activez JavaScript pour filtrer les projets, ouvrir les fiches et copier l'adresse e-mail. Les liens du pied de page restent disponibles." %}</p>
   </noscript>
 
   <script src="{% static 'portfolio/js/main.js' %}"></script>

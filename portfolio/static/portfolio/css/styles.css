@@ -1154,3 +1154,84 @@ a {
     transform: translateY(0);
   }
 }
+
+/* Sélecteur de langue FR / EN */
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--bordure);
+  border-radius: 999px;
+  background: var(--carte);
+}
+
+.lang-btn {
+  min-width: 40px;
+  min-height: 38px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--texte);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.lang-btn:hover {
+  color: var(--encre);
+  background: var(--brume);
+}
+
+.lang-btn[aria-pressed="true"] {
+  background: var(--encre);
+  color: #fff;
+}
+
+.lang-btn[aria-pressed="true"]:hover {
+  background: var(--encre);
+  color: #fff;
+}
+
+.lang-sep {
+  color: var(--texte);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+/* Évite d'afficher le français avant la bascule vers l'anglais. */
+html.lang-pending body {
+  visibility: hidden;
+}
+
+@media (min-width: 860px) {
+  .header-tools {
+    order: 3;
+    margin-left: 12px;
+  }
+}
+
+/* Grille à 7 projets : la dernière rangée (2 cartes) reste équilibrée. */
+@media (min-width: 1100px) {
+  .projects-grid:not(.is-filtered) .project-card:nth-child(3),
+  .projects-grid:not(.is-filtered) .project-card:nth-child(4),
+  .projects-grid:not(.is-filtered) .project-card:nth-child(5) {
+    grid-column: span 4;
+  }
+
+  .projects-grid:not(.is-filtered) .project-card:nth-child(6),
+  .projects-grid:not(.is-filtered) .project-card:nth-child(7) {
+    grid-column: span 6;
+  }
+}

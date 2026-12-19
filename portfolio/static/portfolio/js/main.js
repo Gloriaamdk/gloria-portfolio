@@ -1,4 +1,4 @@
-/* Interactions du portfolio : menu, filtres, fiches, galerie, copie d'e-mail. */
+/* Interactions du portfolio : langue FR/EN, menu, filtres, fiches, galerie, copie d'e-mail. */
 (function () {
   const header = document.querySelector(".site-header");
   const menuButton = document.querySelector(".menu-toggle");
@@ -22,6 +22,91 @@
   let lastFocus = null;
   let toastTimer = 0;
 
+  const LANG_KEY = "gloria-portfolio-lang";
+  const langButtons = Array.from(document.querySelectorAll("[data-set-lang]"));
+  let currentLang = document.documentElement.lang === "en" ? "en" : "fr";
+  let currentFilter = "Tout";
+
+  const MESSAGES = {
+    fr: {
+      copied: "Email copié",
+      copyFailed: "Copie impossible. L'adresse est sélectionnée.",
+    },
+    en: {
+      copied: "Email copied",
+      copyFailed: "Copy failed. The address is selected.",
+    },
+  };
+
+  function translateTree(root, lang) {
+    const suffix = lang === "en" ? "en" : "fr";
+    root.querySelectorAll("[data-fr]").forEach((element) => {
+      const value = element.dataset[suffix];
+      if (typeof value === "string" && element.textContent !== value) element.textContent = value;
+    });
+    ["alt", "aria-label", "content", "title"].forEach((attr) => {
+      const key = "data-" + attr + "-" + suffix;
+      root.querySelectorAll("[" + key + "]").forEach((element) => {
+        element.setAttribute(attr, element.getAttribute(key));
+      });
+    });
+    root.querySelectorAll("[data-href-" + suffix + "]").forEach((element) => {
+      element.setAttribute("href", element.getAttribute("data-href-" + suffix));
+    });
+    root.querySelectorAll("[data-prefix-" + suffix + "]").forEach((element) => {
+      const figure = element.closest("figure");
+      const caption = figure ? figure.querySelector("figcaption") : null;
+      if (caption) element.setAttribute("aria-label", element.getAttribute("data-prefix-" + suffix) + caption.textContent.trim());
+    });
+  }
+
+  function updateCount() {
+    const visible = cards.filter((card) => !card.hidden).length;
+    if (currentLang === "en") {
+      countEl.textContent = visible + (visible > 1 ? " projects" : " project");
+    } else {
+      countEl.textContent = visible + (visible > 1 ? " projets" : " projet");
+    }
+  }
+
+  function rememberLang(lang) {
+    try {
+      window.localStorage.setItem(LANG_KEY, lang);
+    } catch (error) {
+      /* stockage indisponible : la langue reste valable pour cette page */
+    }
+  }
+
+  function updateUrl(lang) {
+    if (!window.history || !window.history.replaceState) return;
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set("lang", lang);
+      window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
+    } catch (error) {
+      /* URL non modifiable (ex. fichier local) */
+    }
+  }
+
+  function applyLanguage(lang, options) {
+    const settings = options || {};
+    currentLang = lang === "en" ? "en" : "fr";
+    document.documentElement.lang = currentLang;
+    translateTree(document, currentLang);
+    document.querySelectorAll("template").forEach((template) => {
+      translateTree(template.content, currentLang);
+    });
+    if (!modal.hidden) translateTree(modalBody, currentLang);
+    if (!lightbox.hidden) syncLightbox();
+    updateCount();
+    langButtons.forEach((button) => {
+      button.setAttribute("aria-pressed", button.dataset.setLang === currentLang ? "true" : "false");
+    });
+    if (settings.remember) rememberLang(currentLang);
+    if (settings.updateUrl) updateUrl(currentLang);
+    document.documentElement.classList.remove("lang-pending");
+  }
+
   function setMenu(open) {
     nav.classList.toggle("is-open", open);
     menuButton.setAttribute("aria-expanded", open ? "true" : "false");
@@ -39,7 +124,8 @@
       if (show) visible += 1;
     });
     grid.classList.toggle("is-filtered", name !== "Tout");
-    countEl.textContent = visible + (visible > 1 ? " projets" : " projet");
+    currentFilter = name;
+    updateCount();
     emptyEl.hidden = visible !== 0;
   }
 
@@ -171,6 +257,21 @@
     }, 2400);
   }
 
+  langButtons.forEach((button) => {
+    button.addEventListener("click", function () {
+      applyLanguage(button.dataset.setLang, { remember: true, updateUrl: true });
+    });
+  });
+
+  // Si la langue vient de ?lang=..., on la mémorise aussi.
+  try {
+    const requested = new URLSearchParams(window.location.search).get("lang");
+    if (requested === "en" || requested === "fr") rememberLang(requested);
+  } catch (error) {
+    /* rien à faire */
+  }
+  applyLanguage(currentLang);
+
   menuButton.addEventListener("click", function () {
     setMenu(menuButton.getAttribute("aria-expanded") !== "true");
   });
@@ -234,14 +335,14 @@
     const email = emailLink.dataset.email;
     try {
       await navigator.clipboard.writeText(email);
-      showToast("Email copié");
+      showToast(MESSAGES[currentLang].copied);
     } catch (error) {
       const selection = window.getSelection();
       const range = document.createRange();
       range.selectNodeContents(emailLink);
       selection.removeAllRanges();
       selection.addRange(range);
-      showToast("Copie impossible. L'adresse est sélectionnée.");
+      showToast(MESSAGES[currentLang].copyFailed);
     }
   });
 

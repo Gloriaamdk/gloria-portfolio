@@ -1,5 +1,6 @@
 from django.shortcuts import render
 
+from .traductions import WHATSAPP_EN
 from .data import (
     CERTIFICATS,
     COMPETENCES,
@@ -27,5 +28,6 @@ def accueil(request):
             "langues": LANGUES,
             "projets": projets,
             "filtres": filtres_disponibles(),
+            "whatsapp_en": WHATSAPP_EN,
         },
     )

@@ -59,6 +59,8 @@ PROFIL = {
     "email": "ayeleingrid@gmail.com",
     "github_url": "https://github.com/Gloriaamdk",
     "github_label": "Voir mon GitHub",
+    "linkedin_url": "https://www.linkedin.com/in/gloria-ingrid-teko-288b21350",
+    "linkedin_label": "Voir mon LinkedIn",
     "whatsapp_url": "https://wa.me/22897552231?text=Bonjour%20Gloria%2C%20je%20viens%20de%20voir%20votre%20portfolio%20et%20j%27aimerais%20%C3%A9changer%20avec%20vous.",
     "whatsapp_label": "Écrire sur WhatsApp",
 }
@@ -126,7 +128,7 @@ EXPERIENCES = [
     },
     {
         "titre": "Community Manager — La Maison Gourmande",
-        "lieu": "Lomé, Togo",
+        "lieu": "Remote (Cotonou, Bénin)",
         "periode": "En cours",
         "en_cours": True,
         "description": (
@@ -181,7 +183,7 @@ PARCOURS = [
 ]
 
 LANGUES = [
-    {"label": "Français", "niveau": "courant"},
+    {"label": "Français", "niveau": "(langue maternelle)"},
     {"label": "Anglais", "niveau": "intermédiaire"},
 ]
 
@@ -378,31 +380,29 @@ PROJETS = [
         ],
         "images": [],
     },
-    # ----------------------------------------------------------------
-    # Analyse_vente — volontairement masquée pour l'instant.
-    # Quand l'analyse est terminée :
-    #   1. Passez "publie" à True.
-    #   2. Rechargez la page.
-    # Le filtre « Data » apparaîtra automatiquement.
-    # Vous pouvez aussi déplacer ce bloc plus haut dans la liste
-    # pour changer sa place dans la grille.
-    # ----------------------------------------------------------------
     {
         "id": "analyse-vente",
         "titre": "Analyse de vente",
         "categories": ["Data"],
-        "publie": False,
-        "role": "Analyse de données",
+        "publie": True,
+        "role": "Data & BI · Python (Pandas) et Jupyter Notebook",
         "resume": (
-            "Analyse de ventes d'un coffee shop en Python (Pandas et Jupyter Notebook) : "
-            "exploration des données, tendances de vente et indicateurs clés."
+            "Analyse exploratoire de 149 116 ventes d'un coffee shop (3 boutiques, "
+            "janvier à juin 2023) en Python avec Pandas, dans Jupyter Notebook."
         ),
         "description": (
-            "Analyse des ventes d'un coffee shop en Python, avec Pandas et "
-            "Jupyter Notebook : exploration des données, tendances de vente "
-            "et indicateurs clés."
+            "Projet Data & BI réalisé en Python avec Pandas et Jupyter Notebook, "
+            "à partir du jeu de données public Coffee Shop Sales (Maven Analytics) : "
+            "149 116 ventes enregistrées dans 3 boutiques de New York entre janvier "
+            "et juin 2023. L'analyse suit une démarche d'analyste : découverte et "
+            "contrôle de la qualité des données, préparation des colonnes (dates, "
+            "chiffre d'affaires), puis étude du chiffre d'affaires et du panier moyen, "
+            "de l'évolution mensuelle, des jours et heures de forte affluence, des "
+            "produits et catégories les plus rentables et de la comparaison des "
+            "3 boutiques, pour en tirer des recommandations concrètes "
+            "destinées au gérant du café."
         ),
-        "tags": ["Python", "Pandas", "Jupyter", "Data"],
+        "tags": ["Python", "Pandas", "Jupyter Notebook", "Matplotlib", "Data & BI"],
         "depot": "Gloriaamdk/Analyse_vente",
         "liens": [
             {

@@ -32,19 +32,31 @@ profil, compétences, expériences, formation, langues, certificats et projets.
 3. Choisir une ou plusieurs catégories : `Design & CM`, `Code`, `Sécurité`, `Data`.
 4. Mettre `publie` à `True`.
 5. Enregistrer et recharger la page.
+6. Ajouter la traduction anglaise de chaque nouveau texte dans `portfolio/traductions.py`
+   (sinon le texte reste en français en mode anglais ; les tests le signalent).
 
 Les onglets de filtre sont calculés tout seuls. Un onglet n'apparaît que s'il
 contient au moins un projet publié : il n'y a pas d'onglet vide.
 
 ### Analyse de vente
 
-Le projet `Analyse_vente` est déjà décrit à la fin de `PROJETS`, avec
-`"publie": False`. Quand l'analyse est terminée, passez cette valeur à `True`.
-La carte s'affiche, et l'onglet **Data** apparaît avec elle.
+Le projet `Analyse_vente` est publié comme 7e carte, dans la catégorie `Data`
+(onglet **Data**). Pour masquer un projet, passez son `"publie"` à `False`.
 
 Pour un visuel, placez le fichier dans `portfolio/static/portfolio/images/`
 puis ajoutez-le dans la liste `images` du projet. Les trois affiches de
 La Maison Gourmande sont déjà dans ce dossier.
+
+## Version anglaise (FR / EN)
+
+Le bouton **FR / EN** de la barre de navigation bascule toute la page.
+Les textes français sont la référence (`portfolio/data.py`, `home.html`) et
+leurs versions anglaises sont dans `portfolio/traductions.py`.
+Le choix est mémorisé dans le navigateur, et `?lang=en` ou `?lang=fr`
+permet de partager directement une langue, par exemple
+`https://gloriaamdk.github.io/gloria-portfolio/?lang=en`.
+Cela fonctionne aussi bien avec `python manage.py runserver` qu'avec la
+version statique publiée sur GitHub Pages.
 
 ## Mise en ligne
 
