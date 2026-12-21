@@ -278,6 +278,9 @@ PROJETS = [
                 "url": "https://www.figma.com/proto/entDD8pf3L847zjvZ4pmpK/Untitled?node-id=142-5",
             },
         ],
+        "capture": "portfolio/images/projet-agrinyo.webp",
+        "capture_alt": "Trois écrans mobiles d'Agrinyo (AgriLink) : accueil « La bonne machine, au bon moment. », liste des machines disponibles et suivi des réservations",
+        "capture_legende": "Agrinyo (AgriLink) — accueil, machines disponibles et réservations",
         "images": [],
     },
     {
@@ -302,6 +305,9 @@ PROJETS = [
                 "url": "https://github.com/Gloriaamdk/mobelia-decor",
             },
         ],
+        "capture": "portfolio/images/projet-mobelia-decor.webp",
+        "capture_alt": "Page Facturation de Mobelia Decor : liste des devis et factures et aperçu d'une facture",
+        "capture_legende": "Mobelia Decor — page Facturation, devis et factures",
         "images": [],
     },
     {
@@ -328,6 +334,9 @@ PROJETS = [
                 "url": "https://github.com/Gloriaamdk/CV",
             },
         ],
+        "capture": "portfolio/images/projet-cv.webp",
+        "capture_alt": "Éditeur de CV de l'application CV : choix du modèle et formulaire avec les informations du CV",
+        "capture_legende": "CV — Gestion & IA — édition du CV et choix du modèle",
         "images": [],
     },
     {
@@ -353,6 +362,9 @@ PROJETS = [
                 "url": "https://github.com/Gloriaamdk/COURRIER",
             },
         ],
+        "capture": "portfolio/images/projet-courrier.webp",
+        "capture_alt": "Tableau de bord de l'application COURRIER du Ministère du Tourisme : derniers courriers enregistrés, priorité et statut",
+        "capture_legende": "COURRIER — tableau de bord du Secrétariat Central",
         "images": [],
     },
     {
@@ -378,6 +390,9 @@ PROJETS = [
                 "url": "https://github.com/Gloriaamdk/My_XSS_Project",
             },
         ],
+        "capture": "portfolio/images/projet-xss.webp",
+        "capture_alt": "Page de démonstration de My_XSS_Project : pluie de caractères verts sur fond noir et message « PIÉGÉ ! »",
+        "capture_legende": "My_XSS_Project — page de démonstration « PIÉGÉ ! »",
         "images": [],
     },
     {

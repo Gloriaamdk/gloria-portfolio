@@ -192,7 +192,36 @@
     api.show(0);
   }
 
+  let captureSource = null;
+
+  function syncCaptureLightbox() {
+    if (!captureSource) return;
+    const image = captureSource.querySelector("img");
+    lightboxImg.src = image.currentSrc || image.src;
+    lightboxImg.alt = image.alt;
+    lightboxImg.width = 1280;
+    lightboxImg.height = 800;
+    lightboxCaption.textContent =
+      currentLang === "en"
+        ? captureSource.dataset.captionEn || captureSource.dataset.captionFr || ""
+        : captureSource.dataset.captionFr || "";
+    lightbox.querySelector("[data-lightbox-prev]").hidden = true;
+    lightbox.querySelector("[data-lightbox-next]").hidden = true;
+  }
+
+  function openCaptureLightbox(button) {
+    captureSource = button;
+    syncCaptureLightbox();
+    if (!modal.hidden) dialog.inert = true;
+    lightbox.hidden = false;
+    lightbox.querySelector("[data-lightbox-close]").focus();
+  }
+
   function syncLightbox() {
+    if (captureSource) {
+      syncCaptureLightbox();
+      return;
+    }
     const gallery = modalBody._gallery;
     if (!gallery) return;
     const slide = gallery.slides[gallery.index];
@@ -220,7 +249,13 @@
     if (lightbox.hidden) return;
     lightbox.hidden = true;
     dialog.inert = false;
+    const source = captureSource;
+    captureSource = null;
     if (restore === false) return;
+    if (source) {
+      source.focus();
+      return;
+    }
     const zoom = modalBody.querySelector(".gallery-slide:not([hidden]) .zoom");
     if (zoom) zoom.focus();
   }
@@ -298,12 +333,22 @@
   });
 
   grid.addEventListener("click", function (event) {
+    const capture = event.target.closest("[data-capture]");
+    if (capture) {
+      openCaptureLightbox(capture);
+      return;
+    }
     const opener = event.target.closest("[data-open]");
     if (!opener) return;
     openModal(opener.dataset.open);
   });
 
   modal.addEventListener("click", function (event) {
+    const capture = event.target.closest("[data-capture]");
+    if (capture) {
+      openCaptureLightbox(capture);
+      return;
+    }
     if (event.target.closest("[data-close]")) closeModal();
   });
 

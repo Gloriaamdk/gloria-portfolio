@@ -20,6 +20,37 @@ WHATSAPP_EN = (
 )
 
 EN = {
+    "Agrandir": "Enlarge",
+    "Trois écrans mobiles d'Agrinyo (AgriLink) : accueil « La bonne machine, au bon moment. », liste des machines disponibles et suivi des réservations":
+        "Three Agrinyo (AgriLink) mobile screens: home “La bonne machine, au bon moment.”, list of available machines and reservation tracking",
+    "Agrinyo (AgriLink) — accueil, machines disponibles et réservations":
+        "Agrinyo (AgriLink) — home, available machines and reservations",
+    "Agrandir la capture : Agrinyo (AgriLink) — accueil, machines disponibles et réservations":
+        "Enlarge screenshot: Agrinyo (AgriLink) — home, available machines and reservations",
+    "Page Facturation de Mobelia Decor : liste des devis et factures et aperçu d'une facture":
+        "Mobelia Decor billing page: list of quotes and invoices and preview of an invoice",
+    "Mobelia Decor — page Facturation, devis et factures":
+        "Mobelia Decor — billing page, quotes and invoices",
+    "Agrandir la capture : Mobelia Decor — page Facturation, devis et factures":
+        "Enlarge screenshot: Mobelia Decor — billing page, quotes and invoices",
+    "Éditeur de CV de l'application CV : choix du modèle et formulaire avec les informations du CV":
+        "CV app editor: template choice and form filled with the CV details",
+    "CV — Gestion & IA — édition du CV et choix du modèle":
+        "CV — Management & AI — editing the CV and choosing a template",
+    "Agrandir la capture : CV — Gestion & IA — édition du CV et choix du modèle":
+        "Enlarge screenshot: CV — Management & AI — editing the CV and choosing a template",
+    "Tableau de bord de l'application COURRIER du Ministère du Tourisme : derniers courriers enregistrés, priorité et statut":
+        "COURRIER app dashboard for the Ministry of Tourism: latest registered mail, priority and status",
+    "COURRIER — tableau de bord du Secrétariat Central":
+        "COURRIER — Central Secretariat dashboard",
+    "Agrandir la capture : COURRIER — tableau de bord du Secrétariat Central":
+        "Enlarge screenshot: COURRIER — Central Secretariat dashboard",
+    "Page de démonstration de My_XSS_Project : pluie de caractères verts sur fond noir et message « PIÉGÉ ! »":
+        "My_XSS_Project demo page: green characters raining on a black background and a “PIÉGÉ !” message",
+    "My_XSS_Project — page de démonstration « PIÉGÉ ! »":
+        "My_XSS_Project — “PIÉGÉ !” demo page",
+    "Agrandir la capture : My_XSS_Project — page de démonstration « PIÉGÉ ! »":
+        "Enlarge screenshot: My_XSS_Project — “PIÉGÉ !” demo page",
     # En-tête et navigation
     "Aller au contenu": "Skip to content",
     "Menu": "Menu",

@@ -458,3 +458,30 @@ class NouveautesPortfolioTests(SimpleTestCase):
         js = Path(settings.BASE_DIR, "portfolio/static/portfolio/js/main.js").read_text()
         for fragment in ["localStorage", "URLSearchParams", '"lang"', "applyLanguage", "data-set-lang"]:
             self.assertIn(fragment, js)
+
+    def test_les_captures_de_projets_sont_reelles_et_bilingues(self):
+        attendus = {
+            "agrinyo": "projet-agrinyo.webp",
+            "mobelia-decor": "projet-mobelia-decor.webp",
+            "cv": "projet-cv.webp",
+            "courrier": "projet-courrier.webp",
+            "my-xss-project": "projet-xss.webp",
+        }
+        par_id = {projet["id"]: projet for projet in PROJETS}
+        for pid, fichier in attendus.items():
+            projet = par_id[pid]
+            self.assertEqual(projet["capture"], f"portfolio/images/{fichier}")
+            chemin = Path(settings.BASE_DIR) / "portfolio" / "static" / projet["capture"]
+            self.assertTrue(chemin.is_file(), chemin)
+            self.assertGreater(chemin.stat().st_size, 10_000)
+            self.assertTrue(projet["capture_alt"])
+            self.assertNotEqual(traduire_en(projet["capture_alt"]), projet["capture_alt"])
+            self.assertNotEqual(traduire_en(projet["capture_legende"]), projet["capture_legende"])
+            self.assertIn(projet["capture"], self.html)
+            self.assertIn(projet["capture_alt"], self.html)
+            self.assertIn(traduire_en(projet["capture_alt"]), self.html)
+        for pid in ("analyse-vente", "maison-gourmande"):
+            self.assertNotIn("capture", par_id[pid])
+        self.assertIn("data-capture", self.html)
+        self.assertEqual(self.html.count("data-capture"), 10)
+        self.assertIn("maison-gourmande-salted-caramel.webp", self.html)

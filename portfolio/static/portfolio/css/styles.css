@@ -1235,3 +1235,90 @@ html.lang-pending body {
     grid-column: span 6;
   }
 }
+
+/* Captures d'écran des projets */
+.project-card {
+  flex-direction: column;
+}
+
+.capture-preview {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--brume);
+  cursor: zoom-in;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+}
+
+.project-card > .capture-preview {
+  border-bottom: 1px solid var(--bordure);
+}
+
+.capture-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.35s ease;
+}
+
+.capture-preview:hover img,
+.capture-preview:focus-visible img {
+  transform: scale(1.035);
+}
+
+.capture-preview:focus-visible {
+  outline: 3px solid var(--lilas);
+  outline-offset: -3px;
+}
+
+.capture-zoom {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(26, 27, 46, 0.78);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+  opacity: 0.88;
+}
+
+.detail-capture {
+  margin: 18px 0 8px;
+}
+
+.detail-capture .capture-preview {
+  border: 1px solid var(--bordure);
+  border-radius: 16px;
+}
+
+.detail-capture figcaption {
+  margin-top: 8px;
+  color: var(--texte);
+  font-size: 0.9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capture-preview img {
+    transition: none;
+  }
+  .capture-preview:hover img,
+  .capture-preview:focus-visible img {
+    transform: none;
+  }
+}
+
+.lightbox [hidden] {
+  display: none !important;
+}
