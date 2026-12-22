@@ -564,6 +564,14 @@
     });
   });
   if (showcase) {
+    showcase.querySelectorAll("[data-showcase-step]").forEach((arrow) => {
+      arrow.addEventListener("click", function () {
+        showSlide(showcaseIndex + Number(arrow.dataset.showcaseStep));
+        startShowcase();
+      });
+    });
+  }
+  if (showcase) {
     showcase.addEventListener("mouseenter", function () { window.clearInterval(showcaseTimer); });
     showcase.addEventListener("mouseleave", startShowcase);
   }

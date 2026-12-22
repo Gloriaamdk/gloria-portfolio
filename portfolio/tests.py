@@ -546,3 +546,22 @@ class V2EditorialBentoTests(SimpleTestCase):
         fichiers = Path(settings.BASE_DIR) / "portfolio/static/portfolio/files"
         self.assertFalse(fichiers.exists())
         self.assertNotIn(".pdf", self.html.lower())
+
+
+class V2CorrectionsTests(SimpleTestCase):
+    def setUp(self):
+        self.html = self.client.get("/").content.decode()
+
+    def test_legendes_et_formation_sans_faute(self):
+        self.assertIn("machines disponibles et réservations", self.html)
+        self.assertNotIn("etréservations", self.html)
+        self.assertIn("Lomé Business School (LBS), Lomé", self.html)
+        self.assertNotIn("School(LBS)", self.html)
+        self.assertNotIn("Lome Business", self.html)
+        self.assertNotIn("lomebs", self.html.lower())
+
+    def test_fleches_vitrine_hero(self):
+        self.assertIn('data-showcase-step="1"', self.html)
+        self.assertIn('data-showcase-step="-1"', self.html)
+        js = (Path(__file__).resolve().parent / "static" / "portfolio" / "js" / "main.js").read_text()
+        self.assertIn("[data-showcase-step]", js)

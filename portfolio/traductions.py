@@ -168,6 +168,8 @@ EN = {
     "Agrandir : ": "Enlarge: ",
     "Précédent": "Previous",
     "Suivant": "Next",
+    "Visuel précédent": "Previous visual",
+    "Visuel suivant": "Next visual",
     "Cliquez sur le visuel pour l'afficher en grand, sans recadrage.":
         "Click the visual to view it full size, without cropping.",
     "Aperçu du visuel": "Visual preview",

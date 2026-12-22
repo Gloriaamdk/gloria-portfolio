@@ -110,12 +110,14 @@
               <img src="{% static 'portfolio/images/maison-gourmande-j1.webp' %}" {% bi_attr "alt" "Story La Maison Gourmande : J-1, on vous retrouve demain" %} width="1080" height="1920">
             </div>
             <div class="showcase-slide is-poster" data-slide hidden>
-              <img src="{% static 'portfolio/images/maison-gourmande-salted-caramel.webp' %}" {% bi_attr "alt" "Story Instagram La Maison Gourmande pour la boisson Salted Caramel" %} width="1080" height="1920" loading="lazy">
+              <img src="{% static 'portfolio/images/maison-gourmande-salted-caramel.webp' %}" {% bi_attr "alt" "Story Instagram La Maison Gourmande pour la boisson Salted Caramel" %} width="1080" height="1920">
             </div>
             <div class="showcase-slide is-screen" data-slide hidden>
-              <img src="{% static 'portfolio/images/projet-agrinyo.webp' %}" {% bi_attr "alt" "Trois écrans mobiles d'Agrinyo (AgriLink) : accueil « La bonne machine, au bon moment. », liste des machines disponibles et suivi des réservations" %} width="1280" height="800" loading="lazy">
+              <img src="{% static 'portfolio/images/projet-agrinyo.webp' %}" {% bi_attr "alt" "Trois écrans mobiles d'Agrinyo (AgriLink) : accueil « La bonne machine, au bon moment. », liste des machines disponibles et suivi des réservations" %} width="1280" height="800">
             </div>
           </div>
+          <button type="button" class="showcase-arrow showcase-prev" data-showcase-step="-1" {% bi_attr "aria-label" "Visuel précédent" %}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button type="button" class="showcase-arrow showcase-next" data-showcase-step="1" {% bi_attr "aria-label" "Visuel suivant" %}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
           <figcaption class="showcase-caption">
             <span class="showcase-label" data-showcase-label data-fr="La Maison Gourmande — Story J-1" data-en="La Maison Gourmande — D-1 story">La Maison Gourmande — Story J-1</span>
             <span class="showcase-dots" role="tablist" {% bi_attr "aria-label" "Choisir un visuel" %}>
