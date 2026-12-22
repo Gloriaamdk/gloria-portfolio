@@ -1322,3 +1322,1151 @@ html.lang-pending body {
 .lightbox [hidden] {
   display: none !important;
 }
+
+/* =====================================================================
+   V2 — Éditorial + Bento (branche locale v2-editorial-bento)
+   ===================================================================== */
+
+:root {
+  --serif: "Instrument Serif", "Instrument Serif Local", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --filet: #E3DEEF;
+  --survol: #d9d2f4;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --fond: #0F1020;
+  --carte: #17192E;
+  --bordure: #262945;
+  --filet: #262945;
+  --encre: #F4F2FA;
+  --texte: #B7B5CC;
+  --lilas: #A79BFF;
+  --lilas-hover: #BDB4FF;
+  --brume: #23254A;
+  --brume-texte: #C9C1FF;
+  --survol: #3A3D66;
+  --ombre: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+:root[data-theme="dark"] body {
+  background:
+    radial-gradient(900px 420px at 100% -10%, rgba(167, 155, 255, 0.14), transparent 60%),
+    radial-gradient(680px 360px at -10% 12%, rgba(38, 41, 69, 0.7), transparent 55%),
+    var(--fond);
+}
+
+:root[data-theme="dark"] .site-header {
+  background: rgba(15, 16, 32, 0.86);
+}
+
+:root[data-theme="dark"] .btn-primary {
+  color: #12132A;
+}
+
+:root[data-theme="dark"] .filter-btn[aria-checked="true"],
+:root[data-theme="dark"] .lang-btn[aria-pressed="true"] {
+  background: var(--lilas);
+  color: #12132A;
+}
+
+:root[data-theme="dark"] .project-card:hover {
+  border-color: var(--survol);
+}
+
+/* ---------- Typographie éditoriale ---------- */
+
+.section h2,
+.contact-card h2,
+.detail h2,
+.recruiter-dialog h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.section h2,
+.contact-card h2 {
+  font-size: clamp(2.6rem, 5.4vw, 4.2rem);
+  line-height: 0.98;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+}
+
+.kicker-index {
+  color: var(--encre);
+  padding-right: 10px;
+  border-right: 1px solid var(--filet);
+}
+
+.section {
+  border-top: 1px solid var(--filet);
+}
+
+.section-lead {
+  max-width: 60ch;
+}
+
+/* ---------- En-tête : recruteur + thème ---------- */
+
+.header-tools {
+  align-items: center;
+}
+
+.recruiter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--filet);
+  background: var(--carte);
+  color: var(--encre);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.recruiter-btn:hover {
+  border-color: var(--lilas);
+}
+
+.recruiter-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--lilas);
+}
+
+.recruiter-short {
+  display: none;
+}
+
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--filet);
+  background: var(--carte);
+  color: var(--encre);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--lilas);
+  transform: rotate(-12deg);
+}
+
+.theme-toggle .icon-sun {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+/* ---------- Bento hero ---------- */
+
+.hero {
+  display: block;
+  padding: 28px 0 56px;
+}
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: auto;
+  gap: 14px;
+}
+
+.bento-tile {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 26px;
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: 26px;
+  box-shadow: var(--ombre);
+  overflow: hidden;
+}
+
+.bento-identity {
+  grid-column: span 7;
+  grid-row: span 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 34px 38px 32px;
+  background:
+    linear-gradient(180deg, rgba(237, 233, 254, 0.55), rgba(255, 255, 255, 0) 46%),
+    var(--carte);
+}
+
+:root[data-theme="dark"] .bento-identity {
+  background:
+    linear-gradient(180deg, rgba(167, 155, 255, 0.12), rgba(23, 25, 46, 0) 50%),
+    var(--carte);
+}
+
+.identity-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--filet);
+}
+
+.identity-edition {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texte);
+}
+
+.identity-name {
+  margin: 6px 0 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(4rem, 8.6vw, 7.4rem);
+  line-height: 0.86;
+  letter-spacing: -0.025em;
+  color: var(--encre);
+}
+
+.identity-name em {
+  font-style: italic;
+  color: var(--lilas);
+}
+
+.identity-position {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.35rem, 2.1vw, 1.8rem);
+  line-height: 1.2;
+  color: var(--encre);
+}
+
+.bento-identity .role {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brume-texte);
+}
+
+.bento-identity .bio {
+  margin: 0;
+  max-width: 56ch;
+}
+
+.btn-text {
+  background: transparent;
+  border-color: transparent;
+  color: var(--encre);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--filet);
+}
+
+.btn-text:hover {
+  text-decoration-color: var(--lilas);
+}
+
+.bento-visual {
+  grid-column: span 5;
+  grid-row: span 2;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 16px 14px;
+  background:
+    radial-gradient(circle at 50% 18%, var(--carte), var(--brume) 92%);
+}
+
+.showcase-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 380px;
+  display: grid;
+  place-items: center;
+}
+
+.showcase-slide {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition: opacity 0.5s ease;
+}
+
+.showcase-slide[hidden] {
+  display: none;
+}
+
+.showcase-slide img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(26, 27, 46, 0.16);
+}
+
+.showcase-slide.is-poster img {
+  height: 100%;
+  width: auto;
+  border: 1px solid var(--bordure);
+}
+
+.showcase-slide.is-screen img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--bordure);
+  background: var(--carte);
+}
+
+.showcase-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--filet);
+}
+
+.showcase-label {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--texte);
+}
+
+.showcase-dots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.showcase-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border-radius: 999px;
+  border: 0;
+  background: var(--filet);
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.showcase-dot[aria-selected="true"] {
+  width: 22px;
+  background: var(--lilas);
+}
+
+.tile-label {
+  margin: 0 0 12px;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--texte);
+}
+
+.bento-status,
+.bento-stack,
+.bento-reach {
+  grid-column: span 4;
+  padding: 22px 24px;
+}
+
+.status-place {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.9rem;
+  line-height: 1;
+  color: var(--encre);
+}
+
+.live-dot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #2FB36F;
+  flex: 0 0 auto;
+}
+
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(47, 179, 111, 0.55);
+  animation: pulse 2.2s ease-out infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.6); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+.status-remote {
+  margin: 8px 0 0;
+  font-weight: 600;
+  color: var(--encre);
+}
+
+.status-note {
+  margin: 4px 0 0;
+  font-size: 0.88rem;
+  color: var(--texte);
+}
+
+.stack-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stack-chips li {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--filet);
+  background: var(--fond);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--encre);
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.stack-chips li:hover {
+  transform: translateY(-2px);
+  border-color: var(--lilas);
+  color: var(--brume-texte);
+}
+
+.reach-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.reach-list a {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  border-top: 1px solid var(--filet);
+  color: var(--encre);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.reach-list li:first-child a {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.reach-key {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texte);
+}
+
+.reach-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reach-list a:hover .reach-value {
+  color: var(--brume-texte);
+}
+
+/* ---------- Projets : présentation magazine ---------- */
+
+.project-card {
+  overflow: hidden;
+  border-radius: 22px;
+}
+
+.card-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.9rem;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+
+.project-card.is-large .card-title {
+  font-size: clamp(2.2rem, 3.4vw, 3rem);
+}
+
+.card-open {
+  flex: 1 1 auto;
+}
+
+.more {
+  margin-top: auto;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+
+.more-sep {
+  opacity: 0.5;
+  margin: 0 2px;
+}
+
+.poster-row img {
+  border-radius: 10px;
+  transition: transform 0.35s ease;
+}
+
+.project-card:hover .poster-row img:nth-child(2) {
+  transform: translateY(-4px);
+}
+
+.capture-preview img {
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.project-card.is-large {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: stretch;
+}
+
+.project-card.is-large .card-open {
+  justify-content: center;
+  padding: 32px;
+}
+
+.project-card.is-large .poster-row {
+  order: 2;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 24px;
+  background:
+    radial-gradient(circle at 50% 20%, var(--carte), var(--brume) 90%);
+  border-left: 1px solid var(--filet);
+  overflow: visible;
+}
+
+.project-card.is-large .poster-row img {
+  height: 300px;
+  border-radius: 12px;
+  box-shadow: 0 14px 30px rgba(26, 27, 46, 0.12);
+}
+
+.project-card.is-medium .capture-preview {
+  aspect-ratio: 16 / 11;
+}
+
+/* ---------- Compétences & parcours ---------- */
+
+.skill-card h3,
+.block-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.6rem;
+}
+
+.timeline h4 {
+  font-weight: 600;
+}
+
+/* ---------- Panneau latéral d'étude de cas ---------- */
+
+.drawer {
+  display: block;
+}
+
+.drawer .modal-backdrop {
+  background: rgba(15, 16, 32, 0.5);
+  backdrop-filter: blur(3px);
+  animation: fade 0.25s ease;
+}
+
+.drawer .modal-dialog {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(620px, 100%);
+  height: 100dvh;
+  padding: 0 30px 40px;
+  border-left: 1px solid var(--bordure);
+  box-shadow: -30px 0 80px rgba(15, 16, 32, 0.22);
+  animation: slide-in 0.38s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.drawer .modal-top {
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0 14px;
+  background: var(--carte);
+  border-bottom: 1px solid var(--filet);
+  margin-bottom: 22px;
+}
+
+.drawer-kicker {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brume-texte);
+}
+
+.drawer .detail {
+  max-width: none;
+}
+
+.drawer .detail h2 {
+  font-size: clamp(2.4rem, 4vw, 3.2rem);
+}
+
+@keyframes slide-in {
+  from { transform: translateX(40px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slide-up {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.case-study {
+  display: grid;
+  gap: 0;
+  margin-top: 8px;
+  border-top: 1px solid var(--filet);
+}
+
+.case-block {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--filet);
+}
+
+.case-block h3 {
+  margin: 0;
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texte);
+}
+
+.case-index {
+  color: var(--lilas);
+}
+
+.case-block p {
+  margin: 0;
+}
+
+.case-points {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.case-block .tag-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- Vue Recruteur ---------- */
+
+.recruiter {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.recruiter[hidden] {
+  display: none !important;
+}
+
+.recruiter-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 16, 32, 0.55);
+  backdrop-filter: blur(4px);
+  animation: fade 0.25s ease;
+}
+
+.recruiter-dialog {
+  position: relative;
+  width: min(1080px, 100%);
+  max-height: calc(100dvh - 40px);
+  overflow: auto;
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: 24px;
+  box-shadow: 0 30px 90px rgba(15, 16, 32, 0.3);
+  animation: rise 0.35s ease;
+}
+
+.recruiter-top {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 28px;
+  background: var(--carte);
+  border-bottom: 1px solid var(--filet);
+}
+
+.recruiter-top .kicker {
+  margin: 0;
+}
+
+.recruiter-sheet {
+  padding: 24px 28px 28px;
+}
+
+.recruiter-head h2 {
+  margin: 0;
+  font-size: clamp(2.2rem, 3.6vw, 3.2rem);
+  line-height: 1;
+}
+
+.recruiter-position {
+  margin: 8px 0 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.35rem;
+  color: var(--lilas);
+}
+
+.recruiter-meta {
+  margin: 6px 0 0;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--texte);
+}
+
+.recruiter-bio {
+  margin: 14px 0 0;
+  max-width: 90ch;
+  color: var(--texte);
+}
+
+.recruiter-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1.25fr 1.05fr;
+  gap: 26px;
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--filet);
+}
+
+.recruiter-grid h3 {
+  margin: 0 0 12px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--texte);
+}
+
+.recruiter-grid h3 + .recruiter-list + h3,
+.recruiter-langs {
+  margin-top: 0;
+}
+
+.recruiter-grid section h3:not(:first-child) {
+  margin-top: 18px;
+}
+
+.strengths,
+.recruiter-projects,
+.recruiter-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.strengths li {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 8px;
+}
+
+.strengths .case-index {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  padding-top: 3px;
+}
+
+.strengths strong,
+.recruiter-list strong {
+  display: block;
+  color: var(--encre);
+  font-weight: 600;
+}
+
+.strengths span:not(.case-index),
+.recruiter-list span {
+  display: block;
+  color: var(--texte);
+  font-size: 0.9rem;
+}
+
+.recruiter-project {
+  width: 100%;
+  display: grid;
+  gap: 2px;
+  padding: 8px 12px;
+  text-align: left;
+  border: 1px solid var(--filet);
+  border-radius: 12px;
+  background: var(--fond);
+  color: var(--encre);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.recruiter-project:hover {
+  border-color: var(--lilas);
+  transform: translateX(3px);
+}
+
+.recruiter-project small {
+  color: var(--texte);
+  font-size: 0.78rem;
+}
+
+.recruiter-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--filet);
+}
+
+/* ---------- Révélation au défilement ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1099px) {
+  .bento-identity {
+    grid-column: span 7;
+  }
+  .bento-visual {
+    grid-column: span 5;
+  }
+  .bento-status,
+  .bento-stack,
+  .bento-reach {
+    grid-column: span 4;
+  }
+  .project-card.is-large {
+    grid-template-columns: 1fr;
+  }
+  .project-card.is-large .poster-row {
+    order: 0;
+    border-left: 0;
+    border-bottom: 1px solid var(--filet);
+    justify-content: flex-start;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 859px) {
+  .bento-identity,
+  .bento-visual {
+    grid-column: span 12;
+    grid-row: auto;
+  }
+  .bento-status,
+  .bento-stack,
+  .bento-reach {
+    grid-column: span 12;
+  }
+  .showcase-stage {
+    min-height: 420px;
+  }
+  .recruiter-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    padding-top: 14px;
+  }
+  .bento {
+    gap: 10px;
+  }
+  .bento-tile {
+    padding: 20px;
+    border-radius: 22px;
+  }
+  .bento-identity {
+    padding: 22px 20px;
+  }
+  .identity-name {
+    font-size: clamp(3.6rem, 19vw, 5rem);
+  }
+  .recruiter-btn-header .recruiter-long {
+    display: none;
+  }
+  .recruiter-btn-header .recruiter-short {
+    display: inline;
+  }
+  .recruiter-btn {
+    padding: 0 10px;
+    font-size: 0.76rem;
+  }
+  .showcase-stage {
+    min-height: 380px;
+  }
+  .recruiter {
+    padding: 0;
+    align-items: end;
+  }
+  .recruiter-dialog {
+    width: 100%;
+    max-height: 94dvh;
+    border-radius: 22px 22px 0 0;
+  }
+  .recruiter-top,
+  .recruiter-sheet {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .recruiter-grid {
+    grid-template-columns: 1fr;
+  }
+  .drawer .modal-dialog {
+    top: auto;
+    bottom: 0;
+    width: 100%;
+    height: auto;
+    max-height: 92dvh;
+    padding: 0 18px 32px;
+    border-left: 0;
+    border-top: 1px solid var(--bordure);
+    border-radius: 22px 22px 0 0;
+    animation: slide-up 0.36s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .case-block {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 859px) {
+  .bento-status {
+    grid-column: span 6;
+  }
+  .bento-stack {
+    grid-column: span 6;
+  }
+}
+
+/* ---------- Impression de la fiche recruteur ---------- */
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #recruiter,
+  #recruiter * {
+    visibility: visible !important;
+  }
+  #recruiter {
+    position: static;
+    display: block;
+    padding: 0;
+  }
+  .recruiter-backdrop,
+  .recruiter-top,
+  .recruiter-contact .btn,
+  .recruiter-project {
+    border-color: #ddd;
+  }
+  .recruiter-backdrop,
+  .recruiter-top [data-close-recruiter],
+  [data-print] {
+    display: none !important;
+  }
+  .recruiter-dialog {
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+    box-shadow: none;
+    border: 0;
+  }
+  .recruiter-grid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+button.poster-row {
+  border: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.project-card.is-large .card-open {
+  grid-column: 1;
+}
+.project-card.is-large > .poster-row {
+  grid-column: 2;
+}
+
+@media (min-width: 1100px) {
+  .project-card.is-large .poster-row img {
+    height: 196px;
+  }
+  .project-card.is-large .poster-row {
+    gap: 12px;
+    padding: 24px 18px;
+    overflow: hidden;
+  }
+}
+
+/* V2 — ajustements après relecture des aperçus */
+.brand-name { white-space: nowrap; }
+.more { white-space: nowrap; }
+
+.recruiter-dialog { width: min(1120px, 100%); }
+.recruiter-sheet { padding: 18px 28px 20px; }
+.recruiter-head h2 { font-size: clamp(2rem, 3.2vw, 2.8rem); }
+.recruiter-bio { margin-top: 8px; font-size: 0.95rem; }
+.recruiter-grid { margin-top: 14px; padding-top: 14px; gap: 24px; }
+.recruiter-projects { gap: 6px; }
+.recruiter-project { padding: 6px 12px; }
+.recruiter-list { gap: 8px; }
+.recruiter-list li span { font-size: 0.84rem; }
+.strengths { gap: 10px; }
+.recruiter-contact { margin-top: 16px; padding-top: 14px; }
+.recruiter-contact .btn { min-height: 42px; }
+
+.drawer .modal-dialog {
+  top: 12px;
+  right: 12px;
+  height: calc(100dvh - 24px);
+  border: 1px solid var(--bordure);
+  border-radius: 24px;
+}
+
+@media (max-width: 600px) {
+  .header-inner { gap: 8px; }
+  .header-tools { gap: 6px; }
+  .recruiter-btn-header .recruiter-short,
+  .recruiter-btn-header .recruiter-long { display: none; }
+  .recruiter-btn-header { width: 38px; padding: 0; justify-content: center; }
+  .recruiter-btn-header .recruiter-dot { width: 10px; height: 10px; box-shadow: 0 0 0 4px var(--brume); }
+  .menu-toggle { padding: 0 11px; }
+  .lang-btn { padding-left: 8px; padding-right: 8px; }
+}
+
+@media (max-width: 480px) {
+  .brand .monogram { display: none; }
+  .menu-toggle { padding: 0 10px; font-size: 0.85rem; }
+  .lang-toggle { padding-left: 2px; padding-right: 2px; }
+}
+
+@media (min-width: 860px) {
+  .recruiter-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .recruiter-project { padding: 6px 10px; }
+  .recruiter-project small { font-size: 0.72rem; }
+  .recruiter-dialog { max-height: calc(100dvh - 32px); }
+}
+
+@media (min-width: 860px) {
+  .recruiter-sheet { padding: 14px 28px 16px; }
+  .recruiter-head h2 { font-size: 2.3rem; }
+  .recruiter-bio { margin-top: 6px; }
+  .recruiter-grid { margin-top: 12px; padding-top: 12px; }
+  .recruiter-langs li { white-space: nowrap; }
+  .recruiter-contact { margin-top: 12px; padding-top: 12px; }
+  .recruiter-top { padding: 10px 28px; }
+}
+
+@media (min-width: 860px) {
+  .recruiter-grid { grid-template-columns: 1fr 1.35fr 1.2fr; }
+  .recruiter-project { min-height: 0; }
+}
+
+@media (min-width: 860px) {
+  .recruiter-langs li span { display: inline; }
+  .recruiter-list { gap: 6px; }
+}
+
+@media (max-width: 1099px) {
+  .project-card.is-large > .poster-row { grid-column: 1; }
+}

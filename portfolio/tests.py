@@ -119,10 +119,10 @@ class PageAccueilTests(SimpleTestCase):
             "votre%20portfolio%20et%20j%27aimerais%20%C3%A9changer%20avec%20vous."
         )
         self.assertContains(self.response, "Écrire sur WhatsApp")
-        # href + data-href-fr : 2 liens x 2 attributs
-        self.assertEqual(self.html.count('href="' + url + '"'), 2)
-        self.assertEqual(self.html.count('data-href-fr="' + url + '"'), 2)
-        self.assertEqual(self.html.count(f'href="{url}"'), 2)
+        # Contact, pied de page, tuile « Me joindre » du hero et vue recruteur.
+        self.assertEqual(self.html.count('href="' + url + '"'), 4)
+        self.assertEqual(self.html.count('data-href-fr="' + url + '"'), 4)
+        self.assertEqual(self.html.count(f'href="{url}"'), 4)
         self.assertIn(">WhatsApp<", self.html)
 
     def test_les_sept_projets_et_leurs_liens_sont_affiches(self):
@@ -386,7 +386,8 @@ class NouveautesPortfolioTests(SimpleTestCase):
     def test_linkedin_dans_contact_et_pied_de_page(self):
         url = "https://www.linkedin.com/in/gloria-ingrid-teko-288b21350"
         self.assertEqual(PROFIL["linkedin_url"], url)
-        self.assertEqual(self.html.count(f'href="{url}"'), 2)
+        # Contact, pied de page, tuile « Me joindre » du hero et vue recruteur.
+        self.assertEqual(self.html.count(f'href="{url}"'), 4)
         contact = self.html.split('id="contact"')[1].split("</section>")[0]
         pied = self.html.split('<footer class="site-footer">')[1]
         self.assertIn(url, contact)
@@ -485,3 +486,63 @@ class NouveautesPortfolioTests(SimpleTestCase):
         self.assertIn("data-capture", self.html)
         self.assertEqual(self.html.count("data-capture"), 10)
         self.assertIn("maison-gourmande-salted-caramel.webp", self.html)
+
+
+class V2EditorialBentoTests(SimpleTestCase):
+    """Maquette v2 : Bento, panneau d'étude de cas, thème, vue recruteur."""
+
+    def setUp(self):
+        self.response = self.client.get("/")
+        self.html = html.unescape(self.response.content.decode())
+        self.css = Path(settings.BASE_DIR, "portfolio/static/portfolio/css/styles.css").read_text()
+        self.js = Path(settings.BASE_DIR, "portfolio/static/portfolio/js/main.js").read_text()
+
+    def test_bento_hero_et_typographie_editoriale(self):
+        for fragment in [
+            'class="bento"',
+            "Développement Python & Django · Data & BI · Design Figma",
+            "Lomé, Togo",
+            "Remote international",
+            "Vue Recruteur 30 s",
+            "Stack principale",
+            "Me joindre",
+            "data-showcase",
+        ]:
+            self.assertIn(fragment, self.html)
+        for outil in ["Python", "Django", "Figma", "SQL", "Power BI"]:
+            self.assertIn(f"<li>{outil}</li>", self.html)
+        self.assertIn("Instrument Serif", self.css)
+        self.assertTrue(
+            (Path(settings.BASE_DIR) / "portfolio/static/portfolio/fonts/InstrumentSerif-Regular.ttf").is_file()
+        )
+        for index in ["01", "02", "03", "04"]:
+            self.assertIn(f'<span class="kicker-index">{index}</span>', self.html)
+
+    def test_panneau_etude_de_cas_bilingue(self):
+        self.assertIn('id="modal" class="modal drawer"', self.html)
+        self.assertEqual(self.html.count('class="case-study"'), 7)
+        for texte in ["Contexte", "Mon rôle", "Stack & outils", "Points clés", "Étude de cas"]:
+            self.assertIn(texte, self.html)
+        for texte in ["Context", "My role", "Stack & tools", "Highlights", "Case study"]:
+            self.assertIn(texte, self.html)
+
+    def test_mode_nuit_et_vue_recruteur(self):
+        self.assertIn("data-theme-toggle", self.html)
+        self.assertIn('id="recruiter"', self.html)
+        self.assertIn("data-print", self.html)
+        for couleur in ["#0F1020", "#17192E", "#262945", "#F4F2FA", "#A79BFF"]:
+            self.assertIn(couleur, self.css)
+        self.assertIn("gloria-portfolio-theme", self.js)
+        self.assertIn("IntersectionObserver", self.js)
+        self.assertIn("prefers-reduced-motion", self.css)
+        self.assertIn("@media print", self.css)
+        self.assertIn("window.print()", self.js)
+        for texte in ["30-sec Recruiter View", "Print / Save this sheet as PDF", "native", "intermediate"]:
+            self.assertIn(texte, self.html)
+        self.assertIn("Français (langue maternelle)".split(" (")[0], self.html)
+
+    def test_aucun_pdf_de_cv_ni_email_ecole(self):
+        self.assertNotIn("lomebs", self.html.lower())
+        fichiers = Path(settings.BASE_DIR) / "portfolio/static/portfolio/files"
+        self.assertFalse(fichiers.exists())
+        self.assertNotIn(".pdf", self.html.lower())

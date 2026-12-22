@@ -456,3 +456,98 @@ def filtres_disponibles(projets=None):
     connues = [categorie for categorie in ORDRE_FILTRES if categorie in presentes]
     autres = [categorie for categorie in presentes if categorie not in ORDRE_FILTRES]
     return ["Tout", *connues, *autres]
+
+# Mini études de cas affichées dans le panneau latéral de chaque projet.
+# Uniquement des faits déjà présents dans les descriptions ci-dessus.
+ETUDES = {
+    "maison-gourmande": {
+        "contexte": (
+            "La Maison Gourmande est une marque de boissons gourmandes et de mini-pancakes "
+            "au Bénin. Gloria y assure la direction visuelle et le community management, en remote."
+        ),
+        "role": "Direction visuelle et community management, en remote (Cotonou, Bénin).",
+        "stack": ["Figma", "Community Management", "Direction visuelle"],
+        "points": [
+            "Stories, affiches promotionnelles et visuels conçus sur Figma.",
+            "Animation de la communauté en ligne de la marque.",
+        ],
+    },
+    "agrinyo": {
+        "contexte": (
+            "Produit mobile réalisé en équipe (Tech Queens) pendant le NanaTech Summer Camp, "
+            "pour mettre en relation des agriculteurs et des propriétaires de machines agricoles."
+        ),
+        "role": "Produit mobile : interface dessinée sur Figma et développement en Python, en équipe.",
+        "stack": ["Figma", "Python", "Produit mobile"],
+        "points": [
+            "Mise en relation entre agriculteurs et propriétaires de machines agricoles.",
+            "Interface dessinée sur Figma, développement en Python.",
+            "Travail d'équipe au sein des Tech Queens.",
+        ],
+    },
+    "mobelia-decor": {
+        "contexte": "Application web métier pour Mobelia Decor, consacrée à la gestion des devis et des factures.",
+        "role": "Développement web.",
+        "stack": ["JavaScript", "Web App", "UI"],
+        "points": [
+            "Gestion des devis et des factures.",
+            "Liste des documents et aperçu du devis ou de la facture.",
+        ],
+    },
+    "cv": {
+        "contexte": "Application web de gestion de CV.",
+        "role": "Développement web.",
+        "stack": ["JavaScript", "Web App", "IA"],
+        "points": [
+            "Import d'un CV existant au format Word ou PDF.",
+            "Détection des sections du CV.",
+            "Amélioration du CV directement dans l'interface.",
+        ],
+    },
+    "courrier": {
+        "contexte": (
+            "Application de gestion de courrier réalisée dans le cadre du programme de "
+            "digitalisation du Ministère du Tourisme, de la Culture et des Arts, depuis août 2026."
+        ),
+        "role": "Développement en binôme : HTML/CSS et Python / Django.",
+        "stack": ["Python", "Django", "HTML/CSS"],
+        "points": [
+            "Enregistrement et suivi des courriers du ministère.",
+            "Tableau de bord avec référence, expéditeur, priorité et statut de chaque courrier.",
+            "Travail en binôme depuis août 2026.",
+        ],
+    },
+    "my-xss-project": {
+        "contexte": "Projet personnel consacré à la sécurité web.",
+        "role": "Sécurité web.",
+        "stack": ["Sécurité Web", "XSS", "HTML/JS"],
+        "points": [
+            "Compréhension des vulnérabilités de type Cross-Site Scripting (XSS).",
+            "Démonstration de ces vulnérabilités.",
+        ],
+    },
+    "analyse-vente": {
+        "contexte": (
+            "Projet Data & BI à partir du jeu de données public Coffee Shop Sales (Maven Analytics) : "
+            "149 116 ventes enregistrées dans 3 boutiques de New York entre janvier et juin 2023."
+        ),
+        "role": "Data & BI : analyse en Python avec Pandas, dans Jupyter Notebook.",
+        "stack": ["Python", "Pandas", "Jupyter Notebook", "Matplotlib"],
+        "points": [
+            "Découverte et contrôle de la qualité des données, préparation des colonnes.",
+            "Chiffre d'affaires, panier moyen, évolution mensuelle, jours et heures de forte affluence.",
+            "Produits et catégories les plus rentables, comparaison des 3 boutiques.",
+            "Recommandations concrètes destinées au gérant du café.",
+        ],
+    },
+}
+
+
+def projets_avec_etudes():
+    """Projets publiés, chacun enrichi de sa mini étude de cas."""
+    projets = []
+    for projet in projets_publies():
+        copie = dict(projet)
+        copie["etude"] = ETUDES.get(projet["id"])
+        projets.append(copie)
+    return projets

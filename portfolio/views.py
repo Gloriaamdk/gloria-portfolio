@@ -9,13 +9,13 @@ from .data import (
     PARCOURS,
     PROFIL,
     filtres_disponibles,
-    projets_publies,
+    projets_avec_etudes,
 )
 
 
 def accueil(request):
     """Page unique du portfolio. Tout le contenu éditable vient de data.py."""
-    projets = projets_publies()
+    projets = projets_avec_etudes()
     return render(
         request,
         "portfolio/home.html",

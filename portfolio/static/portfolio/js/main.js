@@ -407,12 +407,16 @@
         closeModal();
         return;
       }
+      if (recruiter && !recruiter.hidden) {
+        closeRecruiter();
+        return;
+      }
       if (nav.classList.contains("is-open")) setMenu(false);
       return;
     }
 
     if (event.key === "Tab") {
-      const container = !lightbox.hidden ? lightbox : !modal.hidden ? modal : null;
+      const container = !lightbox.hidden ? lightbox : !modal.hidden ? modal : recruiter && !recruiter.hidden ? recruiter : null;
       if (!container) return;
       const items = focusable(container);
       if (!items.length) return;
@@ -439,4 +443,149 @@
   window.addEventListener("resize", function () {
     if (window.innerWidth >= 860) setMenu(false);
   });
+
+  // ---------- V2 : thème, vue recruteur, vitrine, révélations ----------
+  const THEME_KEY = "gloria-portfolio-theme";
+  const themeButton = document.querySelector("[data-theme-toggle]");
+  const recruiter = document.querySelector("#recruiter");
+  let recruiterFocus = null;
+
+  function applyTheme(theme, remember) {
+    const dark = theme === "dark";
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    if (themeButton) {
+      themeButton.setAttribute("aria-pressed", dark ? "true" : "false");
+      const suffix = currentLang === "en" ? "en" : "fr";
+      const label = dark ? themeButton.dataset["labelLight" + (suffix === "en" ? "En" : "Fr")] : themeButton.dataset["labelDark" + (suffix === "en" ? "En" : "Fr")];
+      if (label) themeButton.setAttribute("aria-label", label);
+    }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", dark ? "#0F1020" : "#FAF9F6");
+    if (remember) {
+      try { window.localStorage.setItem(THEME_KEY, dark ? "dark" : "light"); } catch (error) { /* stockage indisponible */ }
+    }
+  }
+
+  if (themeButton) {
+    themeButton.addEventListener("click", function () {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next, true);
+    });
+  }
+  applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light", false);
+
+  langButtons.forEach((button) => {
+    button.addEventListener("click", function () {
+      applyTheme(document.documentElement.getAttribute("data-theme"), false);
+      updateShowcaseLabel();
+    });
+  });
+
+  function openRecruiter(trigger) {
+    if (!recruiter) return;
+    recruiterFocus = trigger || document.activeElement;
+    recruiter.hidden = false;
+    document.body.classList.add("modal-open");
+    translateTree(recruiter, currentLang);
+    recruiter.querySelector("[data-close-recruiter].btn").focus();
+  }
+
+  function closeRecruiter() {
+    if (!recruiter || recruiter.hidden) return;
+    recruiter.hidden = true;
+    document.body.classList.remove("modal-open");
+    if (recruiterFocus && typeof recruiterFocus.focus === "function") recruiterFocus.focus();
+    recruiterFocus = null;
+  }
+
+  document.querySelectorAll("[data-open-recruiter]").forEach((button) => {
+    button.addEventListener("click", function () {
+      openRecruiter(button);
+    });
+  });
+
+  if (recruiter) {
+    recruiter.addEventListener("click", function (event) {
+      if (event.target.closest("[data-close-recruiter]")) {
+        closeRecruiter();
+        return;
+      }
+      const project = event.target.closest("[data-from-recruiter]");
+      if (project) {
+        const id = project.dataset.open;
+        recruiter.hidden = true;
+        openModal(id);
+        lastFocus = recruiterFocus;
+        recruiterFocus = null;
+        return;
+      }
+      if (event.target.closest("[data-print]")) {
+        window.print();
+      }
+    });
+  }
+
+  // Vitrine du hero : alterne les visuels phares.
+  const showcase = document.querySelector("[data-showcase]");
+  const slides = showcase ? Array.from(showcase.querySelectorAll("[data-slide]")) : [];
+  const dots = showcase ? Array.from(showcase.querySelectorAll("[data-showcase-goto]")) : [];
+  const labels = showcase ? Array.from(showcase.querySelectorAll(".showcase-labels span")) : [];
+  const showcaseLabel = showcase ? showcase.querySelector("[data-showcase-label]") : null;
+  let showcaseIndex = 0;
+  let showcaseTimer = 0;
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function updateShowcaseLabel() {
+    if (!showcaseLabel || !labels[showcaseIndex]) return;
+    const source = labels[showcaseIndex];
+    showcaseLabel.textContent = currentLang === "en" ? source.dataset.en : source.dataset.fr;
+  }
+
+  function showSlide(index) {
+    if (!slides.length) return;
+    showcaseIndex = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => { slide.hidden = i !== showcaseIndex; });
+    dots.forEach((dot, i) => { dot.setAttribute("aria-selected", i === showcaseIndex ? "true" : "false"); });
+    updateShowcaseLabel();
+  }
+
+  function startShowcase() {
+    if (reduceMotion || slides.length < 2) return;
+    window.clearInterval(showcaseTimer);
+    showcaseTimer = window.setInterval(function () {
+      if (!document.hidden) showSlide(showcaseIndex + 1);
+    }, 4200);
+  }
+
+  dots.forEach((dot) => {
+    dot.addEventListener("click", function () {
+      showSlide(Number(dot.dataset.showcaseGoto));
+      startShowcase();
+    });
+  });
+  if (showcase) {
+    showcase.addEventListener("mouseenter", function () { window.clearInterval(showcaseTimer); });
+    showcase.addEventListener("mouseleave", startShowcase);
+  }
+  showSlide(0);
+  startShowcase();
+
+  // Révélation au défilement.
+  const revealTargets = Array.from(document.querySelectorAll(".bento-tile, .section-head, .filters, .project-card, .skill-card, .parcours-grid > div, .contact-card"));
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    revealTargets.forEach(function (element, index) {
+      element.classList.add("reveal");
+      if (element.classList.contains("project-card") || element.classList.contains("bento-tile")) {
+        element.style.setProperty("--reveal-delay", ((index % 4) * 70) + "ms");
+      }
+      observer.observe(element);
+    });
+  }
 })();

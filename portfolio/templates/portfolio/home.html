@@ -20,6 +20,15 @@
       document.documentElement.lang = lang;
       if (lang === "en") document.documentElement.classList.add("lang-pending");
     })();
+    /* Thème : choix mémorisé, sinon clair (l'ivoire reste la première impression). */
+    (function () {
+      var theme = "light";
+      try {
+        var saved = window.localStorage.getItem("gloria-portfolio-theme");
+        if (saved === "dark" || saved === "light") theme = saved;
+      } catch (e) {}
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
   </script>
   <meta name="theme-color" content="#FAF9F6">
   <meta property="og:title" content="Gloria Teko — Portfolio">
@@ -29,7 +38,11 @@
   <link rel="icon" href="{% static 'portfolio/favicon.svg' %}" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    @font-face { font-family: "Instrument Serif Local"; src: url("{% static 'portfolio/fonts/InstrumentSerif-Regular.ttf' %}") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Instrument Serif Local"; src: url("{% static 'portfolio/fonts/InstrumentSerif-Italic.ttf' %}") format("truetype"); font-weight: 400; font-style: italic; font-display: swap; }
+  </style>
   <link rel="stylesheet" href="{% static 'portfolio/css/styles.css' %}">
 </head>
 <body>
@@ -42,6 +55,15 @@
         <span class="brand-name">{{ profil.nom }}</span>
       </a>
       <div class="header-tools">
+        <button type="button" class="recruiter-btn recruiter-btn-header" data-open-recruiter aria-haspopup="dialog">
+          <span class="recruiter-dot" aria-hidden="true"></span>
+          <span class="recruiter-long">{% bi "Vue Recruteur 30 s" %}</span>
+          <span class="recruiter-short">{% bi "Recruteur 30 s" %}</span>
+        </button>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" {% bi_attr "aria-label" "Activer le mode nuit" %} data-label-dark-fr="Activer le mode nuit" data-label-dark-en="Switch to dark mode" data-label-light-fr="Activer le mode clair" data-label-light-en="Switch to light mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
         <div class="lang-toggle" role="group" {% bi_attr "aria-label" "Choisir la langue" %}>
           <button type="button" class="lang-btn" data-set-lang="fr" lang="fr" aria-pressed="true" {% bi_attr "aria-label" "Afficher le site en français" %}>FR</button>
           <span class="lang-sep" aria-hidden="true">/</span>
@@ -63,36 +85,86 @@
   </header>
 
   <main id="contenu">
-    <section class="hero wrap" id="top">
-      <div class="hero-copy">
-        <p class="kicker">{% bi "Portfolio" %}</p>
-        <h1>{{ profil.nom }}</h1>
-        <p class="role">{% bi profil.role %}</p>
-        <p class="bio">{% bi profil.bio %}</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#projets">{% bi "Voir mes projets" %}</a>
-          <a class="btn btn-secondary" href="#contact">{% bi "Me contacter" %}</a>
-        </div>
-        <p class="signature">{{ profil.nom_complet }}</p>
+    <section class="hero wrap" id="top" aria-labelledby="hero-title">
+      <div class="bento">
+        <article class="bento-tile bento-identity">
+          <div class="identity-top">
+            <p class="kicker"><span class="kicker-index">00</span> {% bi "Portfolio" %}</p>
+            <p class="identity-edition">Gloria Teko <span aria-hidden="true">·</span> 2026</p>
+          </div>
+          <h1 id="hero-title" class="identity-name">Gloria <em>Teko</em></h1>
+          <p class="identity-position">{% bi "Développement Python & Django · Data & BI · Design Figma" %}</p>
+          <p class="role">{% bi profil.role %}</p>
+          <p class="bio">{% bi profil.bio %}</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projets">{% bi "Voir mes projets" %}<span aria-hidden="true"> →</span></a>
+            <button type="button" class="btn btn-secondary" data-open-recruiter aria-haspopup="dialog">{% bi "Vue Recruteur 30 s" %}</button>
+            <a class="btn btn-text" href="#contact">{% bi "Me contacter" %}</a>
+          </div>
+          <p class="signature">{{ profil.nom_complet }}</p>
+        </article>
+
+        <figure class="bento-tile bento-visual" data-showcase>
+          <div class="showcase-stage">
+            <div class="showcase-slide is-poster" data-slide>
+              <img src="{% static 'portfolio/images/maison-gourmande-j1.webp' %}" {% bi_attr "alt" "Story La Maison Gourmande : J-1, on vous retrouve demain" %} width="1080" height="1920">
+            </div>
+            <div class="showcase-slide is-poster" data-slide hidden>
+              <img src="{% static 'portfolio/images/maison-gourmande-salted-caramel.webp' %}" {% bi_attr "alt" "Story Instagram La Maison Gourmande pour la boisson Salted Caramel" %} width="1080" height="1920" loading="lazy">
+            </div>
+            <div class="showcase-slide is-screen" data-slide hidden>
+              <img src="{% static 'portfolio/images/projet-agrinyo.webp' %}" {% bi_attr "alt" "Trois écrans mobiles d'Agrinyo (AgriLink) : accueil « La bonne machine, au bon moment. », liste des machines disponibles et suivi des réservations" %} width="1280" height="800" loading="lazy">
+            </div>
+          </div>
+          <figcaption class="showcase-caption">
+            <span class="showcase-label" data-showcase-label data-fr="La Maison Gourmande — Story J-1" data-en="La Maison Gourmande — D-1 story">La Maison Gourmande — Story J-1</span>
+            <span class="showcase-dots" role="tablist" {% bi_attr "aria-label" "Choisir un visuel" %}>
+              <button type="button" role="tab" class="showcase-dot" data-showcase-goto="0" aria-selected="true" {% bi_attr "aria-label" "La Maison Gourmande — Story J-1" %}></button>
+              <button type="button" role="tab" class="showcase-dot" data-showcase-goto="1" aria-selected="false" {% bi_attr "aria-label" "La Maison Gourmande — Salted Caramel" %}></button>
+              <button type="button" role="tab" class="showcase-dot" data-showcase-goto="2" aria-selected="false" {% bi_attr "aria-label" "Agrinyo" %}></button>
+            </span>
+          </figcaption>
+          <span class="showcase-labels" hidden>
+            <span data-fr="La Maison Gourmande — Story J-1" data-en="La Maison Gourmande — D-1 story"></span>
+            <span data-fr="La Maison Gourmande — Salted Caramel" data-en="La Maison Gourmande — Salted Caramel"></span>
+            <span data-fr="Agrinyo — écrans de l'application" data-en="Agrinyo — app screens"></span>
+          </span>
+        </figure>
+
+        <article class="bento-tile bento-status">
+          <p class="tile-label">{% bi "Localisation" %}</p>
+          <p class="status-place"><span class="live-dot" aria-hidden="true"></span> {% bi "Lomé, Togo" %}</p>
+          <p class="status-remote">{% bi "Remote international" %}</p>
+          <p class="status-note">{% bi "Community management en remote pour le Bénin" %}</p>
+        </article>
+
+        <article class="bento-tile bento-stack">
+          <p class="tile-label">{% bi "Stack principale" %}</p>
+          <ul class="stack-chips">
+            <li>Python</li>
+            <li>Django</li>
+            <li>Figma</li>
+            <li>SQL</li>
+            <li>Power BI</li>
+          </ul>
+        </article>
+
+        <article class="bento-tile bento-reach">
+          <p class="tile-label">{% bi "Me joindre" %}</p>
+          <ul class="reach-list">
+            <li><a href="mailto:{{ profil.email }}"><span class="reach-key">Email</span><span class="reach-value">{{ profil.email }}</span><span aria-hidden="true">↗</span></a></li>
+            <li><a {% bi_href profil.whatsapp_url whatsapp_en %} target="_blank" rel="noopener noreferrer"><span class="reach-key">WhatsApp</span><span class="reach-value">+228 97 55 22 31</span><span aria-hidden="true">↗</span></a></li>
+            <li><a href="{{ profil.linkedin_url }}" target="_blank" rel="noopener noreferrer me"><span class="reach-key">LinkedIn</span><span class="reach-value">Gloria Ingrid Teko</span><span aria-hidden="true">↗</span></a></li>
+            <li><a href="{{ profil.github_url }}" target="_blank" rel="noopener noreferrer"><span class="reach-key">GitHub</span><span class="reach-value">Gloriaamdk</span><span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </article>
       </div>
-      <figure class="hero-visual">
-        <img
-          src="{% static 'portfolio/images/maison-gourmande-j1.webp' %}"
-          {% bi_attr "alt" "Story La Maison Gourmande : J-1, on vous retrouve demain" %}
-          width="1080"
-          height="1920"
-        >
-        <figcaption>
-          <span class="kicker">La Maison Gourmande</span>
-          {% bi "Story J-1 — direction visuelle" %}
-        </figcaption>
-      </figure>
     </section>
 
     <section class="section wrap" id="projets">
       <div class="section-head">
         <div>
-          <p class="kicker">{% bi "Sélection" %}</p>
+          <p class="kicker"><span class="kicker-index">01</span> {% bi "Sélection" %}</p>
           <h2>{% bi "Projets" %}</h2>
           <p class="section-lead">{% bi "Des réalisations en direction visuelle, en développement, en data et en sécurité web. Ouvrez une carte pour le détail et les liens." %}</p>
         </div>
@@ -152,26 +224,26 @@
               <span class="card-title">{% bi projet.titre %}</span>
               <span class="card-role">{% bi projet.role %}</span>
               <span class="card-summary">{% bi projet.resume %}</span>
-              {% if projet.images and projet.mise_en_avant == "large" %}
-                <span class="poster-row">
-                  {% for image in projet.images %}
-                    <img
-                      src="{% static image.src %}"
-                      {% bi_attr "alt" image.alt %}
-                      width="{{ image.largeur }}"
-                      height="{{ image.hauteur }}"
-                      loading="lazy"
-                    >
-                  {% endfor %}
-                </span>
-              {% endif %}
               <span class="tag-list">
                 {% for tag in projet.tags %}
                   <span class="tag">{% bi tag %}</span>
                 {% endfor %}
               </span>
-              <span class="more">{% bi "Voir le détail" %}</span>
+              <span class="more">{% bi "Voir le détail" %} <span class="more-sep" aria-hidden="true">·</span> {% bi "Étude de cas" %} <span aria-hidden="true">→</span></span>
             </button>
+            {% if projet.images and projet.mise_en_avant == "large" %}
+              <button type="button" class="poster-row" data-open="{{ projet.id }}" aria-haspopup="dialog" {% bi_attr "aria-label" "Ouvrir l'étude de cas : La Maison Gourmande" %}>
+                {% for image in projet.images %}
+                  <img
+                    src="{% static image.src %}"
+                    {% bi_attr "alt" image.alt %}
+                    width="{{ image.largeur }}"
+                    height="{{ image.hauteur }}"
+                    loading="lazy"
+                  >
+                {% endfor %}
+              </button>
+            {% endif %}
           </article>
         {% endfor %}
       </div>
@@ -179,7 +251,7 @@
     </section>
 
     <section class="section wrap" id="competences">
-      <p class="kicker">{% bi "Compétences" %}</p>
+      <p class="kicker"><span class="kicker-index">02</span> {% bi "Compétences" %}</p>
       <h2>{% bi "Ce que je pratique" %}</h2>
       <div class="skill-grid">
         {% for groupe in competences %}
@@ -202,7 +274,7 @@
     </section>
 
     <section class="section wrap" id="parcours">
-      <p class="kicker">{% bi "Parcours" %}</p>
+      <p class="kicker"><span class="kicker-index">03</span> {% bi "Parcours" %}</p>
       <h2>{% bi "Expériences et formation" %}</h2>
       <div class="parcours-grid">
         <div>
@@ -264,7 +336,7 @@
 
     <section class="section wrap" id="contact">
       <div class="contact-card">
-        <p class="kicker">{% bi "Contact" %}</p>
+        <p class="kicker"><span class="kicker-index">04</span> {% bi "Contact" %}</p>
         <h2>{% bi "Écrivons-nous" %}</h2>
         <p class="section-lead">{% bi "Pour une collaboration, un stage ou simplement échanger sur un projet, écrivez-moi." %}</p>
         <div class="contact-actions">
@@ -386,6 +458,30 @@
           </div>
         {% endif %}
 
+        {% if projet.etude %}
+          <div class="case-study">
+            <section class="case-block">
+              <h3><span class="case-index">01</span> {% bi "Contexte" %}</h3>
+              <p>{% bi projet.etude.contexte %}</p>
+            </section>
+            <section class="case-block">
+              <h3><span class="case-index">02</span> {% bi "Mon rôle" %}</h3>
+              <p>{% bi projet.etude.role %}</p>
+            </section>
+            <section class="case-block">
+              <h3><span class="case-index">03</span> {% bi "Stack & outils" %}</h3>
+              <ul class="tag-list">
+                {% for outil in projet.etude.stack %}<li class="tag">{% bi outil %}</li>{% endfor %}
+              </ul>
+            </section>
+            <section class="case-block">
+              <h3><span class="case-index">04</span> {% bi "Points clés" %}</h3>
+              <ul class="case-points">
+                {% for point in projet.etude.points %}<li>{% bi point %}</li>{% endfor %}
+              </ul>
+            </section>
+          </div>
+        {% endif %}
         <p class="detail-text">{% bi projet.description %}</p>
         <ul class="tag-list">
           {% for tag in projet.tags %}
@@ -403,13 +499,73 @@
     </template>
   {% endfor %}
 
-  <div id="modal" class="modal" hidden>
+  <div id="modal" class="modal drawer" hidden>
     <div class="modal-backdrop" data-close></div>
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-top">
+        <p class="drawer-kicker">{% bi "Étude de cas" %}</p>
         <button type="button" class="btn btn-secondary" data-close>{% bi "Fermer" %}</button>
       </div>
       <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="recruiter" class="recruiter" hidden>
+    <div class="recruiter-backdrop" data-close-recruiter></div>
+    <div class="recruiter-dialog" role="dialog" aria-modal="true" aria-labelledby="recruiter-title">
+      <div class="recruiter-top">
+        <p class="kicker">{% bi "Vue Recruteur 30 s" %}</p>
+        <button type="button" class="btn btn-secondary" data-close-recruiter>{% bi "Fermer" %}</button>
+      </div>
+      <div class="recruiter-sheet" id="recruiter-sheet">
+        <header class="recruiter-head">
+          <div>
+            <h2 id="recruiter-title">{{ profil.nom_complet }}</h2>
+            <p class="recruiter-position">{% bi "Développement Python & Django · Data & BI · Design Figma" %}</p>
+            <p class="recruiter-meta">{% bi "Lomé, Togo" %} · {% bi "Remote international" %}</p>
+          </div>
+        </header>
+        <p class="recruiter-bio">{% bi profil.bio %}</p>
+
+        <div class="recruiter-grid">
+          <section>
+            <h3>{% bi "3 points forts" %}</h3>
+            <ol class="strengths">
+              <li><span class="case-index">01</span><div><strong>{% bi "Développement Python & Django" %}</strong><span>{% bi "Applications web en Python et Django ; JavaScript : bases." %}</span></div></li>
+              <li><span class="case-index">02</span><div><strong>{% bi "Design Figma & community management en remote" %}</strong><span>{% bi "Direction visuelle de La Maison Gourmande sur Figma, en remote (Cotonou, Bénin)." %}</span></div></li>
+              <li><span class="case-index">03</span><div><strong>{% bi "Data & BI" %}</strong><span>{% bi "Analyse de données avec Python (Pandas), Jupyter Notebook, SQL et Power BI." %}</span></div></li>
+            </ol>
+          </section>
+          <section>
+            <h3>{% bi "Projets clés" %}</h3>
+            <ul class="recruiter-projects">
+              {% for projet in projets %}
+                <li><button type="button" class="recruiter-project" data-open="{{ projet.id }}" data-from-recruiter><span>{% bi projet.titre %}</span><small>{% bi projet.role %}</small></button></li>
+              {% endfor %}
+            </ul>
+          </section>
+          <section>
+            <h3>{% bi "Formation" %}</h3>
+            <ul class="recruiter-list">
+              {% for etape in parcours %}
+                <li><strong>{% bi etape.titre %}</strong><span>{% bi etape.detail %} · {% bi etape.precision %}</span></li>
+              {% endfor %}
+            </ul>
+            <h3>{% bi "Langues" %}</h3>
+            <ul class="recruiter-list recruiter-langs">
+              {% for langue in langues %}<li>{% bi langue.label %} {% bi langue.niveau %}</li>{% endfor %}
+            </ul>
+          </section>
+        </div>
+
+        <footer class="recruiter-contact">
+          <a class="btn btn-primary" href="mailto:{{ profil.email }}">{{ profil.email }}</a>
+          <a class="btn btn-secondary" {% bi_href profil.whatsapp_url whatsapp_en %} target="_blank" rel="noopener noreferrer">WhatsApp<span class="sr-only"> {% bi "(nouvel onglet)" %}</span></a>
+          <a class="btn btn-secondary" href="{{ profil.linkedin_url }}" target="_blank" rel="noopener noreferrer me">LinkedIn<span class="sr-only"> {% bi "(nouvel onglet)" %}</span></a>
+          <a class="btn btn-secondary" href="{{ profil.github_url }}" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> {% bi "(nouvel onglet)" %}</span></a>
+          <button type="button" class="btn btn-secondary" data-print>{% bi "Imprimer / Enregistrer la fiche en PDF" %}</button>
+        </footer>
+      </div>
     </div>
   </div>
 
