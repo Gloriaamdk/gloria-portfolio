@@ -1349,9 +1349,8 @@ html.lang-pending body {
   --ombre: 0 16px 40px rgba(0, 0, 0, 0.35);
 }
 
-body {
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
+/* Changement de thème instantané et synchronisé : évite le texte sombre sur fond sombre
+   pendant que la couleur du texte héritée du body finissait sa transition. */
 
 :root[data-theme="dark"] body {
   background:
